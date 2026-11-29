@@ -41,8 +41,11 @@ def register_unsafe_inprocess():
 def register_unsafe_outprocess():
     from tts_webui_extension.openai_tts_api.harness import setup_oai_server
 
+    # host is passed on purpose: harness releases before 1.5.1 default to 0.0.0.0, which would
+    # serve MMS, without a key, to every device on the network.
     setup_oai_server(
         tts_fn=_make_tts_fn(),
         get_voices_fn=lambda model: [],
         model="mms",
+        host="127.0.0.1",
     )
