@@ -1,0 +1,4784 @@
+{
+  "schema": 1,
+  "id": "mms-tts",
+  "title": "MMS",
+  "state": {
+    "seed": 0,
+    "use_random_seed": true,
+    "text": "",
+    "language": "eng",
+    "speaking_rate": 1,
+    "noise_scale": 0.667,
+    "noise_scale_duration": 0.8
+  },
+  "history": "mms-tts",
+  "data": {},
+  "calls": {
+    "ext": [
+      "generate",
+      "unload_model"
+    ],
+    "host": [
+      "state.reset"
+    ],
+    "logic": []
+  },
+  "root": {
+    "type": "div",
+    "children": [
+      {
+        "type": "div",
+        "props": {
+          "className": "flex w-full flex-col gap-y-4 p-4"
+        },
+        "children": [
+          {
+            "type": "div",
+            "props": {
+              "className": "flex w-full justify-center gap-x-6"
+            },
+            "children": [
+              {
+                "type": "div",
+                "props": {
+                  "className": "flex w-1/2 flex-col gap-y-2"
+                },
+                "children": [
+                  {
+                    "type": "TextArea",
+                    "props": {
+                      "bind": "text",
+                      "label": "Text",
+                      "rows": 6
+                    }
+                  },
+                  {
+                    "type": "Accordion",
+                    "props": {
+                      "title": "Description"
+                    },
+                    "children": [
+                      {
+                        "type": "p",
+                        "children": [
+                          "The MMS-TTS checkpoints are trained on lower-cased, un-punctuated text. By default, the VitsTokenizer normalizes the inputs by removing any casing and punctuation, to avoid passing out-of-vocabulary characters to the model. Hence, the model is agnostic to casing and punctuation, so these should be avoided in the text prompt."
+                        ]
+                      },
+                      {
+                        "type": "p",
+                        "children": [
+                          "For certain languages with non-Roman alphabets, such as Arabic, Mandarin or Hindi, the uroman perl package is required to pre-process the text inputs to the Roman alphabet."
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "div",
+                "props": {
+                  "className": "flex w-1/2 flex-col gap-y-2"
+                },
+                "children": [
+                  {
+                    "type": "Select",
+                    "props": {
+                      "bind": "language",
+                      "label": "Language",
+                      "options": [
+                        {
+                          "value": "abi",
+                          "label": "Abidji"
+                        },
+                        {
+                          "value": "ace",
+                          "label": "Achinese"
+                        },
+                        {
+                          "value": "aca",
+                          "label": "Achagua"
+                        },
+                        {
+                          "value": "acn",
+                          "label": "Achang"
+                        },
+                        {
+                          "value": "acr",
+                          "label": "Achi"
+                        },
+                        {
+                          "value": "ach",
+                          "label": "Acoli"
+                        },
+                        {
+                          "value": "acu",
+                          "label": "Achuar-Shiwiar"
+                        },
+                        {
+                          "value": "guq",
+                          "label": "Aché"
+                        },
+                        {
+                          "value": "ade",
+                          "label": "Adele"
+                        },
+                        {
+                          "value": "adj",
+                          "label": "Adioukrou"
+                        },
+                        {
+                          "value": "agd",
+                          "label": "Agarabi"
+                        },
+                        {
+                          "value": "agx",
+                          "label": "Aghul"
+                        },
+                        {
+                          "value": "agn",
+                          "label": "Agutaynen"
+                        },
+                        {
+                          "value": "aha",
+                          "label": "Ahanta"
+                        },
+                        {
+                          "value": "aka",
+                          "label": "Akan"
+                        },
+                        {
+                          "value": "knj",
+                          "label": "Western Kanjobal"
+                        },
+                        {
+                          "value": "ake",
+                          "label": "Akawaio"
+                        },
+                        {
+                          "value": "aeu",
+                          "label": "Akeu"
+                        },
+                        {
+                          "value": "ahk",
+                          "label": "Akha"
+                        },
+                        {
+                          "value": "bss",
+                          "label": "Akoose"
+                        },
+                        {
+                          "value": "alj",
+                          "label": "Alangan"
+                        },
+                        {
+                          "value": "sqi",
+                          "label": "Albanian"
+                        },
+                        {
+                          "value": "alt",
+                          "label": "Southern Altai"
+                        },
+                        {
+                          "value": "alp",
+                          "label": "Alune"
+                        },
+                        {
+                          "value": "alz",
+                          "label": "Alur"
+                        },
+                        {
+                          "value": "kab",
+                          "label": "Kabyle"
+                        },
+                        {
+                          "value": "amk",
+                          "label": "Ambai"
+                        },
+                        {
+                          "value": "mmg",
+                          "label": "North Ambrym"
+                        },
+                        {
+                          "value": "amh",
+                          "label": "Amharic"
+                        },
+                        {
+                          "value": "ami",
+                          "label": "Amis"
+                        },
+                        {
+                          "value": "azg",
+                          "label": "San Pedro Amuzgos Amuzgo"
+                        },
+                        {
+                          "value": "agg",
+                          "label": "Angor"
+                        },
+                        {
+                          "value": "boj",
+                          "label": "Anjam"
+                        },
+                        {
+                          "value": "cko",
+                          "label": "Anufo"
+                        },
+                        {
+                          "value": "any",
+                          "label": "Anyin"
+                        },
+                        {
+                          "value": "arl",
+                          "label": "Arabela"
+                        },
+                        {
+                          "value": "ara",
+                          "label": "Arabic"
+                        },
+                        {
+                          "value": "atq",
+                          "label": "Aralle-Tabulahan"
+                        },
+                        {
+                          "value": "luc",
+                          "label": "Aringa"
+                        },
+                        {
+                          "value": "hyw",
+                          "label": "Western Armenian"
+                        },
+                        {
+                          "value": "apr",
+                          "label": "Arop-Lokep"
+                        },
+                        {
+                          "value": "aia",
+                          "label": "Arosi"
+                        },
+                        {
+                          "value": "msy",
+                          "label": "Aruamu"
+                        },
+                        {
+                          "value": "cni",
+                          "label": "Asháninka"
+                        },
+                        {
+                          "value": "cjo",
+                          "label": "Ashéninka Pajonal"
+                        },
+                        {
+                          "value": "cpu",
+                          "label": "Pichis Ashéninka"
+                        },
+                        {
+                          "value": "cpb",
+                          "label": "Ucayali-Yurúa Ashéninka"
+                        },
+                        {
+                          "value": "asm",
+                          "label": "Assamese"
+                        },
+                        {
+                          "value": "asa",
+                          "label": "Asu (Tanzania)"
+                        },
+                        {
+                          "value": "teo",
+                          "label": "Teso"
+                        },
+                        {
+                          "value": "ati",
+                          "label": "Attié"
+                        },
+                        {
+                          "value": "djk",
+                          "label": "Eastern Maroon Creole"
+                        },
+                        {
+                          "value": "ava",
+                          "label": "Avaric"
+                        },
+                        {
+                          "value": "avn",
+                          "label": "Avatime"
+                        },
+                        {
+                          "value": "avu",
+                          "label": "Avokaya"
+                        },
+                        {
+                          "value": "awb",
+                          "label": "Awa (Papua New Guinea)"
+                        },
+                        {
+                          "value": "kwi",
+                          "label": "Awa-Cuaiquer"
+                        },
+                        {
+                          "value": "awa",
+                          "label": "Awadhi"
+                        },
+                        {
+                          "value": "agr",
+                          "label": "Aguaruna"
+                        },
+                        {
+                          "value": "agu",
+                          "label": "Aguacateco"
+                        },
+                        {
+                          "value": "ayr",
+                          "label": "Central Aymara"
+                        },
+                        {
+                          "value": "ayo",
+                          "label": "Ayoreo"
+                        },
+                        {
+                          "value": "abp",
+                          "label": "Abellen Ayta"
+                        },
+                        {
+                          "value": "blx",
+                          "label": "Mag-Indi Ayta"
+                        },
+                        {
+                          "value": "sgb",
+                          "label": "Mag-antsi Ayta"
+                        },
+                        {
+                          "value": "azj",
+                          "label": "North Azerbaijani-script_cyrillic"
+                        },
+                        {
+                          "value": "azj",
+                          "label": "North Azerbaijani-script_latin"
+                        },
+                        {
+                          "value": "azb",
+                          "label": "South Azerbaijani"
+                        },
+                        {
+                          "value": "bba",
+                          "label": "Baatonum"
+                        },
+                        {
+                          "value": "bhz",
+                          "label": "Bada (Indonesia)"
+                        },
+                        {
+                          "value": "bvc",
+                          "label": "Baelelea"
+                        },
+                        {
+                          "value": "bfy",
+                          "label": "Bagheli"
+                        },
+                        {
+                          "value": "bgq",
+                          "label": "Bagri"
+                        },
+                        {
+                          "value": "bdq",
+                          "label": "Bahnar"
+                        },
+                        {
+                          "value": "bdh",
+                          "label": "Baka (South Sudan)"
+                        },
+                        {
+                          "value": "bqi",
+                          "label": "Bakhtiari"
+                        },
+                        {
+                          "value": "bjw",
+                          "label": "Bakwé"
+                        },
+                        {
+                          "value": "blz",
+                          "label": "Balantak"
+                        },
+                        {
+                          "value": "ban",
+                          "label": "Balinese"
+                        },
+                        {
+                          "value": "bcc",
+                          "label": "Southern Balochi-script_latin"
+                        },
+                        {
+                          "value": "bcc",
+                          "label": "Southern Balochi-script_arabic"
+                        },
+                        {
+                          "value": "bam",
+                          "label": "Bambara"
+                        },
+                        {
+                          "value": "ptu",
+                          "label": "Bambam"
+                        },
+                        {
+                          "value": "bcw",
+                          "label": "Bana"
+                        },
+                        {
+                          "value": "bqj",
+                          "label": "Bandial"
+                        },
+                        {
+                          "value": "bno",
+                          "label": "Bantoanon"
+                        },
+                        {
+                          "value": "bbb",
+                          "label": "Barai"
+                        },
+                        {
+                          "value": "bfa",
+                          "label": "Bari"
+                        },
+                        {
+                          "value": "bjz",
+                          "label": "Baruga"
+                        },
+                        {
+                          "value": "bak",
+                          "label": "Bashkir"
+                        },
+                        {
+                          "value": "eus",
+                          "label": "Basque"
+                        },
+                        {
+                          "value": "bsq",
+                          "label": "Bassa"
+                        },
+                        {
+                          "value": "akb",
+                          "label": "Batak Angkola"
+                        },
+                        {
+                          "value": "btd",
+                          "label": "Batak Dairi"
+                        },
+                        {
+                          "value": "btx",
+                          "label": "Batak Karo"
+                        },
+                        {
+                          "value": "bts",
+                          "label": "Batak Simalungun"
+                        },
+                        {
+                          "value": "bbc",
+                          "label": "Batak Toba"
+                        },
+                        {
+                          "value": "bvz",
+                          "label": "Bauzi"
+                        },
+                        {
+                          "value": "bjv",
+                          "label": "Bedjond"
+                        },
+                        {
+                          "value": "bep",
+                          "label": "Besoa"
+                        },
+                        {
+                          "value": "bkv",
+                          "label": "Bekwarra"
+                        },
+                        {
+                          "value": "bzj",
+                          "label": "Belize Kriol English"
+                        },
+                        {
+                          "value": "bem",
+                          "label": "Bemba (Zambia)"
+                        },
+                        {
+                          "value": "bng",
+                          "label": "Benga"
+                        },
+                        {
+                          "value": "ben",
+                          "label": "Bengali"
+                        },
+                        {
+                          "value": "bom",
+                          "label": "Berom"
+                        },
+                        {
+                          "value": "btt",
+                          "label": "Bete-Bendi"
+                        },
+                        {
+                          "value": "bha",
+                          "label": "Bharia"
+                        },
+                        {
+                          "value": "bgw",
+                          "label": "Bhatri"
+                        },
+                        {
+                          "value": "bht",
+                          "label": "Bhattiyali"
+                        },
+                        {
+                          "value": "beh",
+                          "label": "Biali"
+                        },
+                        {
+                          "value": "sne",
+                          "label": "Bau Bidayuh"
+                        },
+                        {
+                          "value": "ubl",
+                          "label": "Buhi'non Bikol"
+                        },
+                        {
+                          "value": "bcl",
+                          "label": "Central Bikol"
+                        },
+                        {
+                          "value": "bim",
+                          "label": "Bimoba"
+                        },
+                        {
+                          "value": "bkd",
+                          "label": "Binukid"
+                        },
+                        {
+                          "value": "bjr",
+                          "label": "Binumarien"
+                        },
+                        {
+                          "value": "bfo",
+                          "label": "Malba Birifor"
+                        },
+                        {
+                          "value": "biv",
+                          "label": "Southern Birifor"
+                        },
+                        {
+                          "value": "bib",
+                          "label": "Bissa"
+                        },
+                        {
+                          "value": "bis",
+                          "label": "Bislama"
+                        },
+                        {
+                          "value": "bzi",
+                          "label": "Bisu"
+                        },
+                        {
+                          "value": "bqp",
+                          "label": "Busa"
+                        },
+                        {
+                          "value": "bpr",
+                          "label": "Koronadal Blaan"
+                        },
+                        {
+                          "value": "bps",
+                          "label": "Sarangani Blaan"
+                        },
+                        {
+                          "value": "bwq",
+                          "label": "Southern Bobo Madaré"
+                        },
+                        {
+                          "value": "bdv",
+                          "label": "Bodo Parja"
+                        },
+                        {
+                          "value": "bqc",
+                          "label": "Boko (Benin)"
+                        },
+                        {
+                          "value": "bus",
+                          "label": "Bokobaru"
+                        },
+                        {
+                          "value": "bnp",
+                          "label": "Bola"
+                        },
+                        {
+                          "value": "bmq",
+                          "label": "Bomu"
+                        },
+                        {
+                          "value": "bdg",
+                          "label": "Bonggi"
+                        },
+                        {
+                          "value": "boa",
+                          "label": "Bora"
+                        },
+                        {
+                          "value": "ksr",
+                          "label": "Borong"
+                        },
+                        {
+                          "value": "bor",
+                          "label": "Borôro"
+                        },
+                        {
+                          "value": "bru",
+                          "label": "Eastern Bru"
+                        },
+                        {
+                          "value": "box",
+                          "label": "Buamu"
+                        },
+                        {
+                          "value": "bzh",
+                          "label": "Mapos Buang"
+                        },
+                        {
+                          "value": "bgt",
+                          "label": "Bughotu"
+                        },
+                        {
+                          "value": "sab",
+                          "label": "Buglere"
+                        },
+                        {
+                          "value": "bul",
+                          "label": "Bulgarian"
+                        },
+                        {
+                          "value": "bwu",
+                          "label": "Buli (Ghana)"
+                        },
+                        {
+                          "value": "bmv",
+                          "label": "Bum"
+                        },
+                        {
+                          "value": "mya",
+                          "label": "Burmese"
+                        },
+                        {
+                          "value": "tte",
+                          "label": "Bwanabwana"
+                        },
+                        {
+                          "value": "cjp",
+                          "label": "Cabécar"
+                        },
+                        {
+                          "value": "cbv",
+                          "label": "Cacua"
+                        },
+                        {
+                          "value": "kaq",
+                          "label": "Capanahua"
+                        },
+                        {
+                          "value": "cot",
+                          "label": "Caquinte"
+                        },
+                        {
+                          "value": "cbc",
+                          "label": "Carapana"
+                        },
+                        {
+                          "value": "car",
+                          "label": "Galibi Carib"
+                        },
+                        {
+                          "value": "cat",
+                          "label": "Catalan"
+                        },
+                        {
+                          "value": "ceb",
+                          "label": "Cebuano"
+                        },
+                        {
+                          "value": "cme",
+                          "label": "Cerma"
+                        },
+                        {
+                          "value": "cbi",
+                          "label": "Chachi"
+                        },
+                        {
+                          "value": "ceg",
+                          "label": "Chamacoco"
+                        },
+                        {
+                          "value": "cly",
+                          "label": "Eastern Highland Chatino"
+                        },
+                        {
+                          "value": "cya",
+                          "label": "Nopala Chatino"
+                        },
+                        {
+                          "value": "che",
+                          "label": "Chechen"
+                        },
+                        {
+                          "value": "hne",
+                          "label": "Chhattisgarhi"
+                        },
+                        {
+                          "value": "nya",
+                          "label": "Nyanja"
+                        },
+                        {
+                          "value": "dig",
+                          "label": "Digo"
+                        },
+                        {
+                          "value": "dug",
+                          "label": "Duruma"
+                        },
+                        {
+                          "value": "bgr",
+                          "label": "Bawm Chin"
+                        },
+                        {
+                          "value": "cek",
+                          "label": "Eastern Khumi Chin"
+                        },
+                        {
+                          "value": "cfm",
+                          "label": "Falam Chin"
+                        },
+                        {
+                          "value": "cnh",
+                          "label": "Hakha Chin"
+                        },
+                        {
+                          "value": "hlt",
+                          "label": "Matu Chin"
+                        },
+                        {
+                          "value": "mwq",
+                          "label": "Mün Chin"
+                        },
+                        {
+                          "value": "ctd",
+                          "label": "Tedim Chin"
+                        },
+                        {
+                          "value": "tcz",
+                          "label": "Thado Chin"
+                        },
+                        {
+                          "value": "zyp",
+                          "label": "Zyphe Chin"
+                        },
+                        {
+                          "value": "cco",
+                          "label": "Comaltepec Chinantec"
+                        },
+                        {
+                          "value": "cnl",
+                          "label": "Lalana Chinantec"
+                        },
+                        {
+                          "value": "cle",
+                          "label": "Lealao Chinantec"
+                        },
+                        {
+                          "value": "chz",
+                          "label": "Ozumacín Chinantec"
+                        },
+                        {
+                          "value": "cpa",
+                          "label": "Palantla Chinantec"
+                        },
+                        {
+                          "value": "cso",
+                          "label": "Sochiapam Chinantec"
+                        },
+                        {
+                          "value": "cnt",
+                          "label": "Tepetotutla Chinantec"
+                        },
+                        {
+                          "value": "cuc",
+                          "label": "Usila Chinantec"
+                        },
+                        {
+                          "value": "hak",
+                          "label": "Hakka Chinese"
+                        },
+                        {
+                          "value": "nan",
+                          "label": "Min Nan Chinese"
+                        },
+                        {
+                          "value": "xnj",
+                          "label": "Ngoni (Tanzania)"
+                        },
+                        {
+                          "value": "cap",
+                          "label": "Chipaya"
+                        },
+                        {
+                          "value": "cax",
+                          "label": "Chiquitano"
+                        },
+                        {
+                          "value": "ctg",
+                          "label": "Chittagonian"
+                        },
+                        {
+                          "value": "ctu",
+                          "label": "Chol"
+                        },
+                        {
+                          "value": "chf",
+                          "label": "Tabasco Chontal"
+                        },
+                        {
+                          "value": "cce",
+                          "label": "Chopi"
+                        },
+                        {
+                          "value": "crt",
+                          "label": "Iyojwa'ja Chorote"
+                        },
+                        {
+                          "value": "crq",
+                          "label": "Iyo'wujwa Chorote"
+                        },
+                        {
+                          "value": "cac",
+                          "label": "Chuj-dialect_sansebastiáncoatán"
+                        },
+                        {
+                          "value": "cac",
+                          "label": "Chuj-dialect_sanmateoixtatán"
+                        },
+                        {
+                          "value": "ckt",
+                          "label": "Chukot"
+                        },
+                        {
+                          "value": "ncu",
+                          "label": "Chumburung"
+                        },
+                        {
+                          "value": "cdj",
+                          "label": "Churahi"
+                        },
+                        {
+                          "value": "chv",
+                          "label": "Chuvash"
+                        },
+                        {
+                          "value": "caa",
+                          "label": "Chortí"
+                        },
+                        {
+                          "value": "asg",
+                          "label": "Cishingini"
+                        },
+                        {
+                          "value": "con",
+                          "label": "Cofán"
+                        },
+                        {
+                          "value": "crn",
+                          "label": "El Nayar Cora"
+                        },
+                        {
+                          "value": "cok",
+                          "label": "Santa Teresa Cora"
+                        },
+                        {
+                          "value": "crk",
+                          "label": "Plains Cree-script_latin"
+                        },
+                        {
+                          "value": "crk",
+                          "label": "Plains Cree-script_syllabics"
+                        },
+                        {
+                          "value": "crh",
+                          "label": "Crimean Tatar"
+                        },
+                        {
+                          "value": "cui",
+                          "label": "Cuiba"
+                        },
+                        {
+                          "value": "dsh",
+                          "label": "Daasanach"
+                        },
+                        {
+                          "value": "dbq",
+                          "label": "Daba"
+                        },
+                        {
+                          "value": "dga",
+                          "label": "Southern Dagaare"
+                        },
+                        {
+                          "value": "dgi",
+                          "label": "Northern Dagara"
+                        },
+                        {
+                          "value": "dgk",
+                          "label": "Dagba"
+                        },
+                        {
+                          "value": "dnj",
+                          "label": "Dan-dialect_gweetaawueast"
+                        },
+                        {
+                          "value": "dnj",
+                          "label": "Dan-dialect_blowowest"
+                        },
+                        {
+                          "value": "daa",
+                          "label": "Dangaléat"
+                        },
+                        {
+                          "value": "dnt",
+                          "label": "Mid Grand Valley Dani"
+                        },
+                        {
+                          "value": "dnw",
+                          "label": "Western Dani"
+                        },
+                        {
+                          "value": "dar",
+                          "label": "Dargwa"
+                        },
+                        {
+                          "value": "tcc",
+                          "label": "Datooga"
+                        },
+                        {
+                          "value": "dwr",
+                          "label": "Dawro"
+                        },
+                        {
+                          "value": "ded",
+                          "label": "Dedua"
+                        },
+                        {
+                          "value": "mzw",
+                          "label": "Deg"
+                        },
+                        {
+                          "value": "ntr",
+                          "label": "Delo"
+                        },
+                        {
+                          "value": "ddn",
+                          "label": "Dendi (Benin)"
+                        },
+                        {
+                          "value": "des",
+                          "label": "Desano"
+                        },
+                        {
+                          "value": "dso",
+                          "label": "Desiya"
+                        },
+                        {
+                          "value": "nfa",
+                          "label": "Dhao"
+                        },
+                        {
+                          "value": "dhi",
+                          "label": "Dhimal"
+                        },
+                        {
+                          "value": "gud",
+                          "label": "Yocoboué Dida"
+                        },
+                        {
+                          "value": "did",
+                          "label": "Didinga"
+                        },
+                        {
+                          "value": "mhu",
+                          "label": "Digaro-Mishmi"
+                        },
+                        {
+                          "value": "dip",
+                          "label": "Northeastern Dinka"
+                        },
+                        {
+                          "value": "dik",
+                          "label": "Southwestern Dinka"
+                        },
+                        {
+                          "value": "tbz",
+                          "label": "Ditammari"
+                        },
+                        {
+                          "value": "dts",
+                          "label": "Toro So Dogon"
+                        },
+                        {
+                          "value": "dos",
+                          "label": "Dogosé"
+                        },
+                        {
+                          "value": "dgo",
+                          "label": "Dogri (individual language)"
+                        },
+                        {
+                          "value": "mvp",
+                          "label": "Duri"
+                        },
+                        {
+                          "value": "nld",
+                          "label": "Dutch"
+                        },
+                        {
+                          "value": "jen",
+                          "label": "Dza"
+                        },
+                        {
+                          "value": "dzo",
+                          "label": "Dzongkha"
+                        },
+                        {
+                          "value": "idd",
+                          "label": "Ede Idaca"
+                        },
+                        {
+                          "value": "eka",
+                          "label": "Ekajuk"
+                        },
+                        {
+                          "value": "cto",
+                          "label": "Emberá-Catío"
+                        },
+                        {
+                          "value": "emp",
+                          "label": "Northern Emberá"
+                        },
+                        {
+                          "value": "eng",
+                          "label": "English"
+                        },
+                        {
+                          "value": "enx",
+                          "label": "Enxet"
+                        },
+                        {
+                          "value": "sja",
+                          "label": "Epena"
+                        },
+                        {
+                          "value": "myv",
+                          "label": "Erzya"
+                        },
+                        {
+                          "value": "mcq",
+                          "label": "Ese"
+                        },
+                        {
+                          "value": "ese",
+                          "label": "Ese Ejja"
+                        },
+                        {
+                          "value": "evn",
+                          "label": "Evenki"
+                        },
+                        {
+                          "value": "eza",
+                          "label": "Ezaa"
+                        },
+                        {
+                          "value": "fal",
+                          "label": "South Fali"
+                        },
+                        {
+                          "value": "fao",
+                          "label": "Faroese"
+                        },
+                        {
+                          "value": "far",
+                          "label": "Fataleka"
+                        },
+                        {
+                          "value": "fij",
+                          "label": "Fijian"
+                        },
+                        {
+                          "value": "fin",
+                          "label": "Finnish"
+                        },
+                        {
+                          "value": "fon",
+                          "label": "Fon"
+                        },
+                        {
+                          "value": "frd",
+                          "label": "Fordata"
+                        },
+                        {
+                          "value": "fra",
+                          "label": "French"
+                        },
+                        {
+                          "value": "ful",
+                          "label": "Fulah"
+                        },
+                        {
+                          "value": "flr",
+                          "label": "Fuliiru"
+                        },
+                        {
+                          "value": "gau",
+                          "label": "Mudhili Gadaba"
+                        },
+                        {
+                          "value": "gbk",
+                          "label": "Gaddi"
+                        },
+                        {
+                          "value": "gag",
+                          "label": "Gagauz-script_cyrillic"
+                        },
+                        {
+                          "value": "gag",
+                          "label": "Gagauz-script_latin"
+                        },
+                        {
+                          "value": "gbi",
+                          "label": "Galela"
+                        },
+                        {
+                          "value": "gmv",
+                          "label": "Gamo"
+                        },
+                        {
+                          "value": "lug",
+                          "label": "Ganda"
+                        },
+                        {
+                          "value": "pwg",
+                          "label": "Gapapaiwa"
+                        },
+                        {
+                          "value": "gbm",
+                          "label": "Garhwali"
+                        },
+                        {
+                          "value": "cab",
+                          "label": "Garifuna"
+                        },
+                        {
+                          "value": "grt",
+                          "label": "Garo"
+                        },
+                        {
+                          "value": "krs",
+                          "label": "Gbaya (Sudan)"
+                        },
+                        {
+                          "value": "gso",
+                          "label": "Southwest Gbaya"
+                        },
+                        {
+                          "value": "nlg",
+                          "label": "Gela"
+                        },
+                        {
+                          "value": "gej",
+                          "label": "Gen"
+                        },
+                        {
+                          "value": "deu",
+                          "label": "German"
+                        },
+                        {
+                          "value": "gri",
+                          "label": "Ghari"
+                        },
+                        {
+                          "value": "kik",
+                          "label": "Kikuyu"
+                        },
+                        {
+                          "value": "acd",
+                          "label": "Gikyode"
+                        },
+                        {
+                          "value": "glk",
+                          "label": "Gilaki"
+                        },
+                        {
+                          "value": "gof",
+                          "label": "Gofa-script_latin"
+                        },
+                        {
+                          "value": "gog",
+                          "label": "Gogo"
+                        },
+                        {
+                          "value": "gkn",
+                          "label": "Gokana"
+                        },
+                        {
+                          "value": "wsg",
+                          "label": "Adilabad Gondi"
+                        },
+                        {
+                          "value": "gjn",
+                          "label": "Gonja"
+                        },
+                        {
+                          "value": "gqr",
+                          "label": "Gor"
+                        },
+                        {
+                          "value": "gor",
+                          "label": "Gorontalo"
+                        },
+                        {
+                          "value": "gux",
+                          "label": "Gourmanchéma"
+                        },
+                        {
+                          "value": "gbo",
+                          "label": "Northern Grebo"
+                        },
+                        {
+                          "value": "ell",
+                          "label": "Modern Greek (1453-)"
+                        },
+                        {
+                          "value": "grc",
+                          "label": "Ancient Greek (to 1453)"
+                        },
+                        {
+                          "value": "guh",
+                          "label": "Guahibo"
+                        },
+                        {
+                          "value": "gub",
+                          "label": "Guajajára"
+                        },
+                        {
+                          "value": "grn",
+                          "label": "Guarani"
+                        },
+                        {
+                          "value": "gyr",
+                          "label": "Guarayu"
+                        },
+                        {
+                          "value": "guo",
+                          "label": "Guayabero"
+                        },
+                        {
+                          "value": "gde",
+                          "label": "Gude"
+                        },
+                        {
+                          "value": "guj",
+                          "label": "Gujarati"
+                        },
+                        {
+                          "value": "gvl",
+                          "label": "Gulay"
+                        },
+                        {
+                          "value": "guk",
+                          "label": "Gumuz"
+                        },
+                        {
+                          "value": "rub",
+                          "label": "Gungu"
+                        },
+                        {
+                          "value": "dah",
+                          "label": "Gwahatike"
+                        },
+                        {
+                          "value": "gwr",
+                          "label": "Gwere"
+                        },
+                        {
+                          "value": "gwi",
+                          "label": "Gwichʼin"
+                        },
+                        {
+                          "value": "hat",
+                          "label": "Haitian"
+                        },
+                        {
+                          "value": "hlb",
+                          "label": "Halbi"
+                        },
+                        {
+                          "value": "amf",
+                          "label": "Hamer-Banna"
+                        },
+                        {
+                          "value": "hag",
+                          "label": "Hanga"
+                        },
+                        {
+                          "value": "hnn",
+                          "label": "Hanunoo"
+                        },
+                        {
+                          "value": "bgc",
+                          "label": "Haryanvi"
+                        },
+                        {
+                          "value": "had",
+                          "label": "Hatam"
+                        },
+                        {
+                          "value": "hau",
+                          "label": "Hausa"
+                        },
+                        {
+                          "value": "hwc",
+                          "label": "Hawai'i Creole English"
+                        },
+                        {
+                          "value": "hvn",
+                          "label": "Sabu"
+                        },
+                        {
+                          "value": "hay",
+                          "label": "Haya"
+                        },
+                        {
+                          "value": "xed",
+                          "label": "Hdi"
+                        },
+                        {
+                          "value": "heb",
+                          "label": "Hebrew"
+                        },
+                        {
+                          "value": "heh",
+                          "label": "Hehe"
+                        },
+                        {
+                          "value": "hil",
+                          "label": "Hiligaynon"
+                        },
+                        {
+                          "value": "hin",
+                          "label": "Hindi"
+                        },
+                        {
+                          "value": "hif",
+                          "label": "Fiji Hindi"
+                        },
+                        {
+                          "value": "hns",
+                          "label": "Caribbean Hindustani"
+                        },
+                        {
+                          "value": "hoc",
+                          "label": "Ho"
+                        },
+                        {
+                          "value": "hoy",
+                          "label": "Holiya"
+                        },
+                        {
+                          "value": "hus",
+                          "label": "Huastec-dialect_westernpotosino"
+                        },
+                        {
+                          "value": "hus",
+                          "label": "Huastec-dialect_centralveracruz"
+                        },
+                        {
+                          "value": "huv",
+                          "label": "San Mateo Del Mar Huave"
+                        },
+                        {
+                          "value": "hui",
+                          "label": "Huli"
+                        },
+                        {
+                          "value": "hun",
+                          "label": "Hungarian"
+                        },
+                        {
+                          "value": "hap",
+                          "label": "Hupla"
+                        },
+                        {
+                          "value": "iba",
+                          "label": "Iban"
+                        },
+                        {
+                          "value": "isl",
+                          "label": "Icelandic"
+                        },
+                        {
+                          "value": "dbj",
+                          "label": "Ida'an"
+                        },
+                        {
+                          "value": "ifa",
+                          "label": "Amganad Ifugao"
+                        },
+                        {
+                          "value": "ifb",
+                          "label": "Batad Ifugao"
+                        },
+                        {
+                          "value": "ifu",
+                          "label": "Mayoyao Ifugao"
+                        },
+                        {
+                          "value": "ifk",
+                          "label": "Tuwali Ifugao"
+                        },
+                        {
+                          "value": "ife",
+                          "label": "Ifè"
+                        },
+                        {
+                          "value": "ign",
+                          "label": "Ignaciano"
+                        },
+                        {
+                          "value": "ikk",
+                          "label": "Ika"
+                        },
+                        {
+                          "value": "iqw",
+                          "label": "Ikwo"
+                        },
+                        {
+                          "value": "ilb",
+                          "label": "Ila"
+                        },
+                        {
+                          "value": "ilo",
+                          "label": "Iloko"
+                        },
+                        {
+                          "value": "imo",
+                          "label": "Imbongu"
+                        },
+                        {
+                          "value": "ind",
+                          "label": "Indonesian"
+                        },
+                        {
+                          "value": "inb",
+                          "label": "Inga"
+                        },
+                        {
+                          "value": "ipi",
+                          "label": "Ipili"
+                        },
+                        {
+                          "value": "irk",
+                          "label": "Iraqw"
+                        },
+                        {
+                          "value": "icr",
+                          "label": "Islander Creole English"
+                        },
+                        {
+                          "value": "itv",
+                          "label": "Itawit"
+                        },
+                        {
+                          "value": "itl",
+                          "label": "Itelmen"
+                        },
+                        {
+                          "value": "atg",
+                          "label": "Ivbie North-Okpela-Arhe"
+                        },
+                        {
+                          "value": "ixl",
+                          "label": "Ixil-dialect_sanjuancotzal"
+                        },
+                        {
+                          "value": "ixl",
+                          "label": "Ixil-dialect_sangasparchajul"
+                        },
+                        {
+                          "value": "ixl",
+                          "label": "Ixil-dialect_santamarianebaj"
+                        },
+                        {
+                          "value": "nca",
+                          "label": "Iyo"
+                        },
+                        {
+                          "value": "izr",
+                          "label": "Izere"
+                        },
+                        {
+                          "value": "izz",
+                          "label": "Izii"
+                        },
+                        {
+                          "value": "jac",
+                          "label": "Popti'"
+                        },
+                        {
+                          "value": "jam",
+                          "label": "Jamaican Creole English"
+                        },
+                        {
+                          "value": "jav",
+                          "label": "Javanese"
+                        },
+                        {
+                          "value": "jvn",
+                          "label": "Caribbean Javanese"
+                        },
+                        {
+                          "value": "kac",
+                          "label": "Kachin"
+                        },
+                        {
+                          "value": "dyo",
+                          "label": "Jola-Fonyi"
+                        },
+                        {
+                          "value": "csk",
+                          "label": "Jola-Kasa"
+                        },
+                        {
+                          "value": "adh",
+                          "label": "Adhola"
+                        },
+                        {
+                          "value": "jun",
+                          "label": "Juang"
+                        },
+                        {
+                          "value": "jbu",
+                          "label": "Jukun Takum"
+                        },
+                        {
+                          "value": "dyu",
+                          "label": "Dyula"
+                        },
+                        {
+                          "value": "bex",
+                          "label": "Jur Modo"
+                        },
+                        {
+                          "value": "juy",
+                          "label": "Juray"
+                        },
+                        {
+                          "value": "gna",
+                          "label": "Kaansa"
+                        },
+                        {
+                          "value": "urb",
+                          "label": "Urubú-Kaapor"
+                        },
+                        {
+                          "value": "kbp",
+                          "label": "Kabiyè"
+                        },
+                        {
+                          "value": "cwa",
+                          "label": "Kabwa"
+                        },
+                        {
+                          "value": "dtp",
+                          "label": "Kadazan Dusun"
+                        },
+                        {
+                          "value": "kbr",
+                          "label": "Kafa"
+                        },
+                        {
+                          "value": "cgc",
+                          "label": "Kagayanen"
+                        },
+                        {
+                          "value": "kki",
+                          "label": "Kagulu"
+                        },
+                        {
+                          "value": "kzf",
+                          "label": "Da'a Kaili"
+                        },
+                        {
+                          "value": "lew",
+                          "label": "Ledo Kaili"
+                        },
+                        {
+                          "value": "cbr",
+                          "label": "Cashibo-Cacataibo"
+                        },
+                        {
+                          "value": "kkj",
+                          "label": "Kako"
+                        },
+                        {
+                          "value": "keo",
+                          "label": "Kakwa"
+                        },
+                        {
+                          "value": "kqe",
+                          "label": "Kalagan"
+                        },
+                        {
+                          "value": "kak",
+                          "label": "Kalanguya"
+                        },
+                        {
+                          "value": "kyb",
+                          "label": "Butbut Kalinga"
+                        },
+                        {
+                          "value": "knb",
+                          "label": "Lubuagan Kalinga"
+                        },
+                        {
+                          "value": "kmd",
+                          "label": "Majukayang Kalinga"
+                        },
+                        {
+                          "value": "kml",
+                          "label": "Tanudan Kalinga"
+                        },
+                        {
+                          "value": "ify",
+                          "label": "Keley-I Kallahan"
+                        },
+                        {
+                          "value": "xal",
+                          "label": "Kalmyk"
+                        },
+                        {
+                          "value": "kbq",
+                          "label": "Kamano"
+                        },
+                        {
+                          "value": "kay",
+                          "label": "Kamayurá"
+                        },
+                        {
+                          "value": "ktb",
+                          "label": "Kambaata"
+                        },
+                        {
+                          "value": "hig",
+                          "label": "Kamwe"
+                        },
+                        {
+                          "value": "gam",
+                          "label": "Kandawo"
+                        },
+                        {
+                          "value": "cbu",
+                          "label": "Candoshi-Shapra"
+                        },
+                        {
+                          "value": "xnr",
+                          "label": "Kangri"
+                        },
+                        {
+                          "value": "kmu",
+                          "label": "Kanite"
+                        },
+                        {
+                          "value": "kne",
+                          "label": "Kankanaey"
+                        },
+                        {
+                          "value": "kan",
+                          "label": "Kannada"
+                        },
+                        {
+                          "value": "kby",
+                          "label": "Manga Kanuri"
+                        },
+                        {
+                          "value": "pam",
+                          "label": "Pampanga"
+                        },
+                        {
+                          "value": "cak",
+                          "label": "Kaqchikel-dialect_santamaríadejesús"
+                        },
+                        {
+                          "value": "cak",
+                          "label": "Kaqchikel-dialect_southcentral"
+                        },
+                        {
+                          "value": "cak",
+                          "label": "Kaqchikel-dialect_yepocapa"
+                        },
+                        {
+                          "value": "cak",
+                          "label": "Kaqchikel-dialect_western"
+                        },
+                        {
+                          "value": "cak",
+                          "label": "Kaqchikel-dialect_santodomingoxenacoj"
+                        },
+                        {
+                          "value": "cak",
+                          "label": "Kaqchikel-dialect_central"
+                        },
+                        {
+                          "value": "xrb",
+                          "label": "Eastern Karaboro"
+                        },
+                        {
+                          "value": "krc",
+                          "label": "Karachay-Balkar"
+                        },
+                        {
+                          "value": "kaa",
+                          "label": "Kara-Kalpak"
+                        },
+                        {
+                          "value": "krl",
+                          "label": "Karelian"
+                        },
+                        {
+                          "value": "pww",
+                          "label": "Pwo Northern Karen"
+                        },
+                        {
+                          "value": "xsm",
+                          "label": "Kasem"
+                        },
+                        {
+                          "value": "cbs",
+                          "label": "Cashinahua"
+                        },
+                        {
+                          "value": "pss",
+                          "label": "Kaulong"
+                        },
+                        {
+                          "value": "kxf",
+                          "label": "Manumanaw Karen"
+                        },
+                        {
+                          "value": "kyz",
+                          "label": "Kayabí"
+                        },
+                        {
+                          "value": "kyu",
+                          "label": "Western Kayah"
+                        },
+                        {
+                          "value": "txu",
+                          "label": "Kayapó"
+                        },
+                        {
+                          "value": "kaz",
+                          "label": "Kazakh"
+                        },
+                        {
+                          "value": "ndp",
+                          "label": "Ndo"
+                        },
+                        {
+                          "value": "kbo",
+                          "label": "Keliko"
+                        },
+                        {
+                          "value": "kyq",
+                          "label": "Kenga"
+                        },
+                        {
+                          "value": "ken",
+                          "label": "Kenyang"
+                        },
+                        {
+                          "value": "ker",
+                          "label": "Kera"
+                        },
+                        {
+                          "value": "xte",
+                          "label": "Ketengban"
+                        },
+                        {
+                          "value": "kyg",
+                          "label": "Keyagana"
+                        },
+                        {
+                          "value": "kjh",
+                          "label": "Khakas"
+                        },
+                        {
+                          "value": "kca",
+                          "label": "Khanty"
+                        },
+                        {
+                          "value": "khm",
+                          "label": "Khmer"
+                        },
+                        {
+                          "value": "kxm",
+                          "label": "Northern Khmer"
+                        },
+                        {
+                          "value": "kjg",
+                          "label": "Khmu"
+                        },
+                        {
+                          "value": "nyf",
+                          "label": "Giryama"
+                        },
+                        {
+                          "value": "kij",
+                          "label": "Kilivila"
+                        },
+                        {
+                          "value": "kia",
+                          "label": "Kim"
+                        },
+                        {
+                          "value": "kqr",
+                          "label": "Kimaragang"
+                        },
+                        {
+                          "value": "kqp",
+                          "label": "Kimré"
+                        },
+                        {
+                          "value": "krj",
+                          "label": "Kinaray-A"
+                        },
+                        {
+                          "value": "zga",
+                          "label": "Kinga"
+                        },
+                        {
+                          "value": "kin",
+                          "label": "Kinyarwanda"
+                        },
+                        {
+                          "value": "pkb",
+                          "label": "Pokomo"
+                        },
+                        {
+                          "value": "geb",
+                          "label": "Kire"
+                        },
+                        {
+                          "value": "gil",
+                          "label": "Gilbertese"
+                        },
+                        {
+                          "value": "kje",
+                          "label": "Kisar"
+                        },
+                        {
+                          "value": "kss",
+                          "label": "Southern Kisi"
+                        },
+                        {
+                          "value": "thk",
+                          "label": "Tharaka"
+                        },
+                        {
+                          "value": "klu",
+                          "label": "Klao"
+                        },
+                        {
+                          "value": "kyo",
+                          "label": "Kelon"
+                        },
+                        {
+                          "value": "kog",
+                          "label": "Cogui"
+                        },
+                        {
+                          "value": "kfb",
+                          "label": "Northwestern Kolami"
+                        },
+                        {
+                          "value": "kpv",
+                          "label": "Komi-Zyrian"
+                        },
+                        {
+                          "value": "bbo",
+                          "label": "Northern Bobo Madaré"
+                        },
+                        {
+                          "value": "xon",
+                          "label": "Konkomba"
+                        },
+                        {
+                          "value": "kma",
+                          "label": "Konni"
+                        },
+                        {
+                          "value": "kno",
+                          "label": "Kono (Sierra Leone)"
+                        },
+                        {
+                          "value": "kxc",
+                          "label": "Konso"
+                        },
+                        {
+                          "value": "ozm",
+                          "label": "Koonzime"
+                        },
+                        {
+                          "value": "kqy",
+                          "label": "Koorete"
+                        },
+                        {
+                          "value": "kor",
+                          "label": "Korean"
+                        },
+                        {
+                          "value": "coe",
+                          "label": "Koreguaje"
+                        },
+                        {
+                          "value": "kpq",
+                          "label": "Korupun-Sela"
+                        },
+                        {
+                          "value": "kpy",
+                          "label": "Koryak"
+                        },
+                        {
+                          "value": "kyf",
+                          "label": "Kouya"
+                        },
+                        {
+                          "value": "kff",
+                          "label": "Koya-script_telugu"
+                        },
+                        {
+                          "value": "kri",
+                          "label": "Krio"
+                        },
+                        {
+                          "value": "rop",
+                          "label": "Kriol"
+                        },
+                        {
+                          "value": "ktj",
+                          "label": "Plapo Krumen"
+                        },
+                        {
+                          "value": "ted",
+                          "label": "Tepo Krumen"
+                        },
+                        {
+                          "value": "krr",
+                          "label": "Krung"
+                        },
+                        {
+                          "value": "kdt",
+                          "label": "Kuy"
+                        },
+                        {
+                          "value": "kez",
+                          "label": "Kukele"
+                        },
+                        {
+                          "value": "cul",
+                          "label": "Culina"
+                        },
+                        {
+                          "value": "kle",
+                          "label": "Kulung (Nepal)"
+                        },
+                        {
+                          "value": "kdi",
+                          "label": "Kumam"
+                        },
+                        {
+                          "value": "kue",
+                          "label": "Kuman (Papua New Guinea)"
+                        },
+                        {
+                          "value": "kum",
+                          "label": "Kumyk"
+                        },
+                        {
+                          "value": "kvn",
+                          "label": "Border Kuna"
+                        },
+                        {
+                          "value": "cuk",
+                          "label": "San Blas Kuna"
+                        },
+                        {
+                          "value": "kdn",
+                          "label": "Kunda"
+                        },
+                        {
+                          "value": "xuo",
+                          "label": "Kuo"
+                        },
+                        {
+                          "value": "key",
+                          "label": "Kupia"
+                        },
+                        {
+                          "value": "kpz",
+                          "label": "Kupsabiny"
+                        },
+                        {
+                          "value": "knk",
+                          "label": "Kuranko"
+                        },
+                        {
+                          "value": "kmr",
+                          "label": "Northern Kurdish-script_latin"
+                        },
+                        {
+                          "value": "kmr",
+                          "label": "Northern Kurdish-script_arabic"
+                        },
+                        {
+                          "value": "kmr",
+                          "label": "Northern Kurdish-script_cyrillic"
+                        },
+                        {
+                          "value": "xua",
+                          "label": "Alu Kurumba"
+                        },
+                        {
+                          "value": "kru",
+                          "label": "Kurukh"
+                        },
+                        {
+                          "value": "kus",
+                          "label": "Kusaal"
+                        },
+                        {
+                          "value": "kub",
+                          "label": "Kutep"
+                        },
+                        {
+                          "value": "kdc",
+                          "label": "Kutu"
+                        },
+                        {
+                          "value": "kxv",
+                          "label": "Kuvi"
+                        },
+                        {
+                          "value": "blh",
+                          "label": "Kuwaa"
+                        },
+                        {
+                          "value": "cwt",
+                          "label": "Kuwaataay"
+                        },
+                        {
+                          "value": "kwd",
+                          "label": "Kwaio"
+                        },
+                        {
+                          "value": "tnk",
+                          "label": "Kwamera"
+                        },
+                        {
+                          "value": "kwf",
+                          "label": "Kwara'ae"
+                        },
+                        {
+                          "value": "cwe",
+                          "label": "Kwere"
+                        },
+                        {
+                          "value": "kyc",
+                          "label": "Kyaka"
+                        },
+                        {
+                          "value": "tye",
+                          "label": "Kyanga"
+                        },
+                        {
+                          "value": "kir",
+                          "label": "Kirghiz"
+                        },
+                        {
+                          "value": "quc",
+                          "label": "K'iche'-dialect_north"
+                        },
+                        {
+                          "value": "quc",
+                          "label": "K'iche'-dialect_east"
+                        },
+                        {
+                          "value": "quc",
+                          "label": "K'iche'-dialect_central"
+                        },
+                        {
+                          "value": "lac",
+                          "label": "Lacandon"
+                        },
+                        {
+                          "value": "lsi",
+                          "label": "Lashi"
+                        },
+                        {
+                          "value": "lbj",
+                          "label": "Ladakhi"
+                        },
+                        {
+                          "value": "lhu",
+                          "label": "Lahu"
+                        },
+                        {
+                          "value": "las",
+                          "label": "Lama (Togo)"
+                        },
+                        {
+                          "value": "lam",
+                          "label": "Lamba"
+                        },
+                        {
+                          "value": "lns",
+                          "label": "Lamnso'"
+                        },
+                        {
+                          "value": "ljp",
+                          "label": "Lampung Api"
+                        },
+                        {
+                          "value": "laj",
+                          "label": "Lango (Uganda)"
+                        },
+                        {
+                          "value": "lao",
+                          "label": "Lao"
+                        },
+                        {
+                          "value": "lat",
+                          "label": "Latin"
+                        },
+                        {
+                          "value": "lav",
+                          "label": "Latvian"
+                        },
+                        {
+                          "value": "law",
+                          "label": "Lauje"
+                        },
+                        {
+                          "value": "lcp",
+                          "label": "Western Lawa"
+                        },
+                        {
+                          "value": "lzz",
+                          "label": "Laz"
+                        },
+                        {
+                          "value": "lln",
+                          "label": "Lele (Chad)"
+                        },
+                        {
+                          "value": "lef",
+                          "label": "Lelemi"
+                        },
+                        {
+                          "value": "acf",
+                          "label": "Saint Lucian Creole French"
+                        },
+                        {
+                          "value": "lww",
+                          "label": "Lewo"
+                        },
+                        {
+                          "value": "mhx",
+                          "label": "Maru"
+                        },
+                        {
+                          "value": "eip",
+                          "label": "Eipomek"
+                        },
+                        {
+                          "value": "lia",
+                          "label": "West-Central Limba"
+                        },
+                        {
+                          "value": "lif",
+                          "label": "Limbu"
+                        },
+                        {
+                          "value": "onb",
+                          "label": "Lingao"
+                        },
+                        {
+                          "value": "lis",
+                          "label": "Lisu"
+                        },
+                        {
+                          "value": "loq",
+                          "label": "Lobala"
+                        },
+                        {
+                          "value": "lob",
+                          "label": "Lobi"
+                        },
+                        {
+                          "value": "yaz",
+                          "label": "Lokaa"
+                        },
+                        {
+                          "value": "lok",
+                          "label": "Loko"
+                        },
+                        {
+                          "value": "llg",
+                          "label": "Lole"
+                        },
+                        {
+                          "value": "ycl",
+                          "label": "Lolopo"
+                        },
+                        {
+                          "value": "lom",
+                          "label": "Loma (Liberia)"
+                        },
+                        {
+                          "value": "ngl",
+                          "label": "Lomwe"
+                        },
+                        {
+                          "value": "lon",
+                          "label": "Malawi Lomwe"
+                        },
+                        {
+                          "value": "lex",
+                          "label": "Luang"
+                        },
+                        {
+                          "value": "lgg",
+                          "label": "Lugbara"
+                        },
+                        {
+                          "value": "ruf",
+                          "label": "Luguru"
+                        },
+                        {
+                          "value": "dop",
+                          "label": "Lukpa"
+                        },
+                        {
+                          "value": "lnd",
+                          "label": "Lundayeh"
+                        },
+                        {
+                          "value": "ndy",
+                          "label": "Lutos"
+                        },
+                        {
+                          "value": "lwo",
+                          "label": "Luwo"
+                        },
+                        {
+                          "value": "lee",
+                          "label": "Lyélé"
+                        },
+                        {
+                          "value": "mev",
+                          "label": "Mano"
+                        },
+                        {
+                          "value": "mfz",
+                          "label": "Mabaan"
+                        },
+                        {
+                          "value": "jmc",
+                          "label": "Machame"
+                        },
+                        {
+                          "value": "myy",
+                          "label": "Macuna"
+                        },
+                        {
+                          "value": "mbc",
+                          "label": "Macushi"
+                        },
+                        {
+                          "value": "mda",
+                          "label": "Mada (Nigeria)"
+                        },
+                        {
+                          "value": "mad",
+                          "label": "Madurese"
+                        },
+                        {
+                          "value": "mag",
+                          "label": "Magahi"
+                        },
+                        {
+                          "value": "ayz",
+                          "label": "Mai Brat"
+                        },
+                        {
+                          "value": "mai",
+                          "label": "Maithili"
+                        },
+                        {
+                          "value": "mca",
+                          "label": "Maca"
+                        },
+                        {
+                          "value": "mcp",
+                          "label": "Makaa"
+                        },
+                        {
+                          "value": "mak",
+                          "label": "Makasar"
+                        },
+                        {
+                          "value": "vmw",
+                          "label": "Makhuwa"
+                        },
+                        {
+                          "value": "mgh",
+                          "label": "Makhuwa-Meetto"
+                        },
+                        {
+                          "value": "kde",
+                          "label": "Makonde"
+                        },
+                        {
+                          "value": "mlg",
+                          "label": "Malagasy"
+                        },
+                        {
+                          "value": "zlm",
+                          "label": "Malay (individual language)"
+                        },
+                        {
+                          "value": "pse",
+                          "label": "Central Malay"
+                        },
+                        {
+                          "value": "mkn",
+                          "label": "Kupang Malay"
+                        },
+                        {
+                          "value": "xmm",
+                          "label": "Manado Malay"
+                        },
+                        {
+                          "value": "mal",
+                          "label": "Malayalam"
+                        },
+                        {
+                          "value": "xdy",
+                          "label": "Malayic Dayak"
+                        },
+                        {
+                          "value": "div",
+                          "label": "Dhivehi"
+                        },
+                        {
+                          "value": "mdy",
+                          "label": "Male (Ethiopia)"
+                        },
+                        {
+                          "value": "mup",
+                          "label": "Malvi"
+                        },
+                        {
+                          "value": "mam",
+                          "label": "Mam-dialect_central"
+                        },
+                        {
+                          "value": "mam",
+                          "label": "Mam-dialect_northern"
+                        },
+                        {
+                          "value": "mam",
+                          "label": "Mam-dialect_southern"
+                        },
+                        {
+                          "value": "mam",
+                          "label": "Mam-dialect_western"
+                        },
+                        {
+                          "value": "mqj",
+                          "label": "Mamasa"
+                        },
+                        {
+                          "value": "mcu",
+                          "label": "Cameroon Mambila"
+                        },
+                        {
+                          "value": "mzk",
+                          "label": "Nigeria Mambila"
+                        },
+                        {
+                          "value": "maw",
+                          "label": "Mampruli"
+                        },
+                        {
+                          "value": "mjl",
+                          "label": "Mandeali"
+                        },
+                        {
+                          "value": "mnk",
+                          "label": "Mandinka"
+                        },
+                        {
+                          "value": "mge",
+                          "label": "Mango"
+                        },
+                        {
+                          "value": "mbh",
+                          "label": "Mangseng"
+                        },
+                        {
+                          "value": "knf",
+                          "label": "Mankanya"
+                        },
+                        {
+                          "value": "mjv",
+                          "label": "Mannan"
+                        },
+                        {
+                          "value": "mbt",
+                          "label": "Matigsalug Manobo"
+                        },
+                        {
+                          "value": "obo",
+                          "label": "Obo Manobo"
+                        },
+                        {
+                          "value": "mbb",
+                          "label": "Western Bukidnon Manobo"
+                        },
+                        {
+                          "value": "mzj",
+                          "label": "Manya"
+                        },
+                        {
+                          "value": "sjm",
+                          "label": "Mapun"
+                        },
+                        {
+                          "value": "mrw",
+                          "label": "Maranao"
+                        },
+                        {
+                          "value": "mar",
+                          "label": "Marathi"
+                        },
+                        {
+                          "value": "mpg",
+                          "label": "Marba"
+                        },
+                        {
+                          "value": "mhr",
+                          "label": "Eastern Mari"
+                        },
+                        {
+                          "value": "enb",
+                          "label": "Markweeta"
+                        },
+                        {
+                          "value": "mah",
+                          "label": "Marshallese"
+                        },
+                        {
+                          "value": "myx",
+                          "label": "Masaaba"
+                        },
+                        {
+                          "value": "klv",
+                          "label": "Maskelynes"
+                        },
+                        {
+                          "value": "mfh",
+                          "label": "Matal"
+                        },
+                        {
+                          "value": "met",
+                          "label": "Mato"
+                        },
+                        {
+                          "value": "mcb",
+                          "label": "Machiguenga"
+                        },
+                        {
+                          "value": "mop",
+                          "label": "Mopán Maya"
+                        },
+                        {
+                          "value": "yua",
+                          "label": "Yucateco"
+                        },
+                        {
+                          "value": "mfy",
+                          "label": "Mayo"
+                        },
+                        {
+                          "value": "maz",
+                          "label": "Central Mazahua"
+                        },
+                        {
+                          "value": "vmy",
+                          "label": "Ayautla Mazatec"
+                        },
+                        {
+                          "value": "maq",
+                          "label": "Chiquihuitlán Mazatec"
+                        },
+                        {
+                          "value": "mzi",
+                          "label": "Ixcatlán Mazatec"
+                        },
+                        {
+                          "value": "maj",
+                          "label": "Jalapa De Díaz Mazatec"
+                        },
+                        {
+                          "value": "maa",
+                          "label": "San Jerónimo Tecóatl Mazatec-dialect_sanantonio"
+                        },
+                        {
+                          "value": "maa",
+                          "label": "San Jerónimo Tecóatl Mazatec-dialect_sanjerónimo"
+                        },
+                        {
+                          "value": "mhy",
+                          "label": "Ma'anyan"
+                        },
+                        {
+                          "value": "mhi",
+                          "label": "Ma'di"
+                        },
+                        {
+                          "value": "zmz",
+                          "label": "Mbandja"
+                        },
+                        {
+                          "value": "myb",
+                          "label": "Mbay"
+                        },
+                        {
+                          "value": "gai",
+                          "label": "Borei"
+                        },
+                        {
+                          "value": "mqb",
+                          "label": "Mbuko"
+                        },
+                        {
+                          "value": "mbu",
+                          "label": "Mbula-Bwazza"
+                        },
+                        {
+                          "value": "med",
+                          "label": "Melpa"
+                        },
+                        {
+                          "value": "men",
+                          "label": "Mende (Sierra Leone)"
+                        },
+                        {
+                          "value": "mee",
+                          "label": "Mengen"
+                        },
+                        {
+                          "value": "mwv",
+                          "label": "Mentawai"
+                        },
+                        {
+                          "value": "meq",
+                          "label": "Merey"
+                        },
+                        {
+                          "value": "zim",
+                          "label": "Mesme"
+                        },
+                        {
+                          "value": "mgo",
+                          "label": "Meta'"
+                        },
+                        {
+                          "value": "mej",
+                          "label": "Meyah"
+                        },
+                        {
+                          "value": "mpp",
+                          "label": "Migabac"
+                        },
+                        {
+                          "value": "min",
+                          "label": "Minangkabau"
+                        },
+                        {
+                          "value": "gum",
+                          "label": "Guambiano"
+                        },
+                        {
+                          "value": "mpx",
+                          "label": "Misima-Panaeati"
+                        },
+                        {
+                          "value": "mco",
+                          "label": "Coatlán Mixe"
+                        },
+                        {
+                          "value": "mxq",
+                          "label": "Juquila Mixe"
+                        },
+                        {
+                          "value": "pxm",
+                          "label": "Quetzaltepec Mixe"
+                        },
+                        {
+                          "value": "mto",
+                          "label": "Totontepec Mixe"
+                        },
+                        {
+                          "value": "mim",
+                          "label": "Alacatlatzala Mixtec"
+                        },
+                        {
+                          "value": "xta",
+                          "label": "Alcozauca Mixtec"
+                        },
+                        {
+                          "value": "mbz",
+                          "label": "Amoltepec Mixtec"
+                        },
+                        {
+                          "value": "mip",
+                          "label": "Apasco-Apoala Mixtec"
+                        },
+                        {
+                          "value": "mib",
+                          "label": "Atatláhuca Mixtec"
+                        },
+                        {
+                          "value": "miy",
+                          "label": "Ayutla Mixtec"
+                        },
+                        {
+                          "value": "mih",
+                          "label": "Chayuco Mixtec"
+                        },
+                        {
+                          "value": "miz",
+                          "label": "Coatzospan Mixtec"
+                        },
+                        {
+                          "value": "xtd",
+                          "label": "Diuxi-Tilantongo Mixtec"
+                        },
+                        {
+                          "value": "mxt",
+                          "label": "Jamiltepec Mixtec"
+                        },
+                        {
+                          "value": "xtm",
+                          "label": "Magdalena Peñasco Mixtec"
+                        },
+                        {
+                          "value": "mxv",
+                          "label": "Metlatónoc Mixtec"
+                        },
+                        {
+                          "value": "xtn",
+                          "label": "Northern Tlaxiaco Mixtec"
+                        },
+                        {
+                          "value": "mie",
+                          "label": "Ocotepec Mixtec"
+                        },
+                        {
+                          "value": "mil",
+                          "label": "Peñoles Mixtec"
+                        },
+                        {
+                          "value": "mio",
+                          "label": "Pinotepa Nacional Mixtec"
+                        },
+                        {
+                          "value": "mdv",
+                          "label": "Santa Lucía Monteverde Mixtec"
+                        },
+                        {
+                          "value": "mza",
+                          "label": "Santa María Zacatepec Mixtec"
+                        },
+                        {
+                          "value": "mit",
+                          "label": "Southern Puebla Mixtec"
+                        },
+                        {
+                          "value": "mxb",
+                          "label": "Tezoatlán Mixtec"
+                        },
+                        {
+                          "value": "mpm",
+                          "label": "Yosondúa Mixtec"
+                        },
+                        {
+                          "value": "soy",
+                          "label": "Miyobe"
+                        },
+                        {
+                          "value": "cmo",
+                          "label": "Central Mnong-script_latin"
+                        },
+                        {
+                          "value": "cmo",
+                          "label": "Central Mnong-script_khmer"
+                        },
+                        {
+                          "value": "mfq",
+                          "label": "Moba"
+                        },
+                        {
+                          "value": "old",
+                          "label": "Mochi"
+                        },
+                        {
+                          "value": "mfk",
+                          "label": "North Mofu"
+                        },
+                        {
+                          "value": "mif",
+                          "label": "Mofu-Gudur"
+                        },
+                        {
+                          "value": "mkl",
+                          "label": "Mokole"
+                        },
+                        {
+                          "value": "mox",
+                          "label": "Molima"
+                        },
+                        {
+                          "value": "myl",
+                          "label": "Moma"
+                        },
+                        {
+                          "value": "mqf",
+                          "label": "Momuna"
+                        },
+                        {
+                          "value": "mnw",
+                          "label": "Mon"
+                        },
+                        {
+                          "value": "mon",
+                          "label": "Mongolian"
+                        },
+                        {
+                          "value": "mog",
+                          "label": "Mongondow"
+                        },
+                        {
+                          "value": "mfe",
+                          "label": "Morisyen"
+                        },
+                        {
+                          "value": "mor",
+                          "label": "Moro"
+                        },
+                        {
+                          "value": "mqn",
+                          "label": "Moronene"
+                        },
+                        {
+                          "value": "mgd",
+                          "label": "Moru"
+                        },
+                        {
+                          "value": "mtj",
+                          "label": "Moskona"
+                        },
+                        {
+                          "value": "cmr",
+                          "label": "Mro-Khimi Chin"
+                        },
+                        {
+                          "value": "mtd",
+                          "label": "Mualang"
+                        },
+                        {
+                          "value": "bmr",
+                          "label": "Muinane"
+                        },
+                        {
+                          "value": "moz",
+                          "label": "Mukulu"
+                        },
+                        {
+                          "value": "mzm",
+                          "label": "Mumuye"
+                        },
+                        {
+                          "value": "mnb",
+                          "label": "Muna"
+                        },
+                        {
+                          "value": "mnf",
+                          "label": "Mundani"
+                        },
+                        {
+                          "value": "unr",
+                          "label": "Mundari"
+                        },
+                        {
+                          "value": "fmu",
+                          "label": "Far Western Muria"
+                        },
+                        {
+                          "value": "mur",
+                          "label": "Murle"
+                        },
+                        {
+                          "value": "tih",
+                          "label": "Timugon Murut"
+                        },
+                        {
+                          "value": "muv",
+                          "label": "Muthuvan"
+                        },
+                        {
+                          "value": "muy",
+                          "label": "Muyang"
+                        },
+                        {
+                          "value": "sur",
+                          "label": "Mwaghavul"
+                        },
+                        {
+                          "value": "moa",
+                          "label": "Mwan"
+                        },
+                        {
+                          "value": "wmw",
+                          "label": "Mwani"
+                        },
+                        {
+                          "value": "tnr",
+                          "label": "Ménik"
+                        },
+                        {
+                          "value": "miq",
+                          "label": "Mískito"
+                        },
+                        {
+                          "value": "mos",
+                          "label": "Mossi"
+                        },
+                        {
+                          "value": "muh",
+                          "label": "Mündü"
+                        },
+                        {
+                          "value": "nas",
+                          "label": "Naasioi"
+                        },
+                        {
+                          "value": "mbj",
+                          "label": "Nadëb"
+                        },
+                        {
+                          "value": "nfr",
+                          "label": "Nafaanra"
+                        },
+                        {
+                          "value": "kfw",
+                          "label": "Kharam Naga"
+                        },
+                        {
+                          "value": "nst",
+                          "label": "Tase Naga"
+                        },
+                        {
+                          "value": "nag",
+                          "label": "Naga Pidgin"
+                        },
+                        {
+                          "value": "nch",
+                          "label": "Central Huasteca Nahuatl"
+                        },
+                        {
+                          "value": "nhe",
+                          "label": "Eastern Huasteca Nahuatl"
+                        },
+                        {
+                          "value": "ngu",
+                          "label": "Guerrero Nahuatl"
+                        },
+                        {
+                          "value": "azz",
+                          "label": "Highland Puebla Nahuatl"
+                        },
+                        {
+                          "value": "nhx",
+                          "label": "Isthmus-Mecayapan Nahuatl"
+                        },
+                        {
+                          "value": "ncl",
+                          "label": "Michoacán Nahuatl"
+                        },
+                        {
+                          "value": "nhy",
+                          "label": "Northern Oaxaca Nahuatl"
+                        },
+                        {
+                          "value": "ncj",
+                          "label": "Northern Puebla Nahuatl"
+                        },
+                        {
+                          "value": "nsu",
+                          "label": "Sierra Negra Nahuatl"
+                        },
+                        {
+                          "value": "npl",
+                          "label": "Southeastern Puebla Nahuatl"
+                        },
+                        {
+                          "value": "nuz",
+                          "label": "Tlamacazapa Nahuatl"
+                        },
+                        {
+                          "value": "nhw",
+                          "label": "Western Huasteca Nahuatl"
+                        },
+                        {
+                          "value": "nhi",
+                          "label": "Zacatlán-Ahuacatlán-Tepetzintla Nahuatl"
+                        },
+                        {
+                          "value": "nlc",
+                          "label": "Nalca"
+                        },
+                        {
+                          "value": "nab",
+                          "label": "Southern Nambikuára"
+                        },
+                        {
+                          "value": "gld",
+                          "label": "Nanai"
+                        },
+                        {
+                          "value": "nnb",
+                          "label": "Nande"
+                        },
+                        {
+                          "value": "npy",
+                          "label": "Napu"
+                        },
+                        {
+                          "value": "pbb",
+                          "label": "Páez"
+                        },
+                        {
+                          "value": "ntm",
+                          "label": "Nateni"
+                        },
+                        {
+                          "value": "nmz",
+                          "label": "Nawdm"
+                        },
+                        {
+                          "value": "naw",
+                          "label": "Nawuri"
+                        },
+                        {
+                          "value": "nxq",
+                          "label": "Naxi"
+                        },
+                        {
+                          "value": "ndj",
+                          "label": "Ndamba"
+                        },
+                        {
+                          "value": "ndz",
+                          "label": "Ndogo"
+                        },
+                        {
+                          "value": "ndv",
+                          "label": "Ndut"
+                        },
+                        {
+                          "value": "new",
+                          "label": "Newari"
+                        },
+                        {
+                          "value": "nij",
+                          "label": "Ngaju"
+                        },
+                        {
+                          "value": "sba",
+                          "label": "Ngambay"
+                        },
+                        {
+                          "value": "gng",
+                          "label": "Ngangam"
+                        },
+                        {
+                          "value": "nga",
+                          "label": "Ngbaka"
+                        },
+                        {
+                          "value": "nnq",
+                          "label": "Ngindo"
+                        },
+                        {
+                          "value": "ngp",
+                          "label": "Ngulu"
+                        },
+                        {
+                          "value": "gym",
+                          "label": "Ngäbere"
+                        },
+                        {
+                          "value": "kdj",
+                          "label": "Karamojong"
+                        },
+                        {
+                          "value": "nia",
+                          "label": "Nias"
+                        },
+                        {
+                          "value": "nim",
+                          "label": "Nilamba"
+                        },
+                        {
+                          "value": "nin",
+                          "label": "Ninzo"
+                        },
+                        {
+                          "value": "nko",
+                          "label": "Nkonya"
+                        },
+                        {
+                          "value": "nog",
+                          "label": "Nogai"
+                        },
+                        {
+                          "value": "lem",
+                          "label": "Nomaande"
+                        },
+                        {
+                          "value": "not",
+                          "label": "Nomatsiguenga"
+                        },
+                        {
+                          "value": "nhu",
+                          "label": "Noone"
+                        },
+                        {
+                          "value": "bud",
+                          "label": "Ntcham"
+                        },
+                        {
+                          "value": "nus",
+                          "label": "Nuer"
+                        },
+                        {
+                          "value": "yas",
+                          "label": "Nugunu (Cameroon)"
+                        },
+                        {
+                          "value": "nnw",
+                          "label": "Southern Nuni"
+                        },
+                        {
+                          "value": "nwb",
+                          "label": "Nyabwa"
+                        },
+                        {
+                          "value": "nyy",
+                          "label": "Nyakyusa-Ngonde"
+                        },
+                        {
+                          "value": "nyn",
+                          "label": "Nyankole"
+                        },
+                        {
+                          "value": "rim",
+                          "label": "Nyaturu"
+                        },
+                        {
+                          "value": "lid",
+                          "label": "Nyindrou"
+                        },
+                        {
+                          "value": "nuj",
+                          "label": "Nyole"
+                        },
+                        {
+                          "value": "nyo",
+                          "label": "Nyoro"
+                        },
+                        {
+                          "value": "nzi",
+                          "label": "Nzima"
+                        },
+                        {
+                          "value": "ann",
+                          "label": "Obolo"
+                        },
+                        {
+                          "value": "ory",
+                          "label": "Odia"
+                        },
+                        {
+                          "value": "ojb",
+                          "label": "Northwestern Ojibwa-script_latin"
+                        },
+                        {
+                          "value": "ojb",
+                          "label": "Northwestern Ojibwa-script_syllabics"
+                        },
+                        {
+                          "value": "oku",
+                          "label": "Oku"
+                        },
+                        {
+                          "value": "bsc",
+                          "label": "Bassari"
+                        },
+                        {
+                          "value": "bdu",
+                          "label": "Oroko"
+                        },
+                        {
+                          "value": "orm",
+                          "label": "Oromo"
+                        },
+                        {
+                          "value": "ury",
+                          "label": "Orya"
+                        },
+                        {
+                          "value": "oss",
+                          "label": "Ossetian"
+                        },
+                        {
+                          "value": "ote",
+                          "label": "Mezquital Otomi"
+                        },
+                        {
+                          "value": "otq",
+                          "label": "Querétaro Otomi"
+                        },
+                        {
+                          "value": "stn",
+                          "label": "Owa"
+                        },
+                        {
+                          "value": "sig",
+                          "label": "Paasaal"
+                        },
+                        {
+                          "value": "kfx",
+                          "label": "Kullu Pahari"
+                        },
+                        {
+                          "value": "bfz",
+                          "label": "Mahasu Pahari"
+                        },
+                        {
+                          "value": "sey",
+                          "label": "Secoya"
+                        },
+                        {
+                          "value": "pao",
+                          "label": "Northern Paiute"
+                        },
+                        {
+                          "value": "pau",
+                          "label": "Palauan"
+                        },
+                        {
+                          "value": "pce",
+                          "label": "Ruching Palaung"
+                        },
+                        {
+                          "value": "plw",
+                          "label": "Brooke's Point Palawano"
+                        },
+                        {
+                          "value": "pmf",
+                          "label": "Pamona"
+                        },
+                        {
+                          "value": "pag",
+                          "label": "Pangasinan"
+                        },
+                        {
+                          "value": "pap",
+                          "label": "Papiamento"
+                        },
+                        {
+                          "value": "prf",
+                          "label": "Paranan"
+                        },
+                        {
+                          "value": "pab",
+                          "label": "Parecís"
+                        },
+                        {
+                          "value": "pbi",
+                          "label": "Parkwa"
+                        },
+                        {
+                          "value": "pbc",
+                          "label": "Patamona"
+                        },
+                        {
+                          "value": "pad",
+                          "label": "Paumarí"
+                        },
+                        {
+                          "value": "ata",
+                          "label": "Pele-Ata"
+                        },
+                        {
+                          "value": "pez",
+                          "label": "Eastern Penan"
+                        },
+                        {
+                          "value": "peg",
+                          "label": "Pengo"
+                        },
+                        {
+                          "value": "fas",
+                          "label": "Persian"
+                        },
+                        {
+                          "value": "pcm",
+                          "label": "Nigerian Pidgin"
+                        },
+                        {
+                          "value": "pis",
+                          "label": "Pijin"
+                        },
+                        {
+                          "value": "pny",
+                          "label": "Pinyin"
+                        },
+                        {
+                          "value": "pir",
+                          "label": "Piratapuyo"
+                        },
+                        {
+                          "value": "pjt",
+                          "label": "Pitjantjatjara"
+                        },
+                        {
+                          "value": "poy",
+                          "label": "Pogolo"
+                        },
+                        {
+                          "value": "pol",
+                          "label": "Polish"
+                        },
+                        {
+                          "value": "pps",
+                          "label": "San Luís Temalacayuca Popoloca"
+                        },
+                        {
+                          "value": "pls",
+                          "label": "San Marcos Tlacoyalco Popoloca"
+                        },
+                        {
+                          "value": "poi",
+                          "label": "Highland Popoluca"
+                        },
+                        {
+                          "value": "poh",
+                          "label": "Poqomchi'-dialect_eastern"
+                        },
+                        {
+                          "value": "poh",
+                          "label": "Poqomchi'-dialect_western"
+                        },
+                        {
+                          "value": "por",
+                          "label": "Portuguese"
+                        },
+                        {
+                          "value": "prt",
+                          "label": "Phai"
+                        },
+                        {
+                          "value": "pui",
+                          "label": "Puinave"
+                        },
+                        {
+                          "value": "pan",
+                          "label": "Panjabi"
+                        },
+                        {
+                          "value": "tsz",
+                          "label": "Purepecha"
+                        },
+                        {
+                          "value": "suv",
+                          "label": "Puroik"
+                        },
+                        {
+                          "value": "lme",
+                          "label": "Pévé"
+                        },
+                        {
+                          "value": "quy",
+                          "label": "Ayacucho Quechua"
+                        },
+                        {
+                          "value": "qvc",
+                          "label": "Cajamarca Quechua"
+                        },
+                        {
+                          "value": "quz",
+                          "label": "Cusco Quechua"
+                        },
+                        {
+                          "value": "qve",
+                          "label": "Eastern Apurímac Quechua"
+                        },
+                        {
+                          "value": "qub",
+                          "label": "Huallaga Huánuco Quechua"
+                        },
+                        {
+                          "value": "qvh",
+                          "label": "Huamalíes-Dos de Mayo Huánuco Quechua"
+                        },
+                        {
+                          "value": "qwh",
+                          "label": "Huaylas Ancash Quechua"
+                        },
+                        {
+                          "value": "qvw",
+                          "label": "Huaylla Wanca Quechua"
+                        },
+                        {
+                          "value": "quf",
+                          "label": "Lambayeque Quechua"
+                        },
+                        {
+                          "value": "qvm",
+                          "label": "Margos-Yarowilca-Lauricocha Quechua"
+                        },
+                        {
+                          "value": "qul",
+                          "label": "North Bolivian Quechua"
+                        },
+                        {
+                          "value": "qvn",
+                          "label": "North Junín Quechua"
+                        },
+                        {
+                          "value": "qxn",
+                          "label": "Northern Conchucos Ancash Quechua"
+                        },
+                        {
+                          "value": "qxh",
+                          "label": "Panao Huánuco Quechua"
+                        },
+                        {
+                          "value": "qvs",
+                          "label": "San Martín Quechua"
+                        },
+                        {
+                          "value": "quh",
+                          "label": "South Bolivian Quechua"
+                        },
+                        {
+                          "value": "qxo",
+                          "label": "Southern Conchucos Ancash Quechua"
+                        },
+                        {
+                          "value": "qxr",
+                          "label": "Cañar Highland Quichua"
+                        },
+                        {
+                          "value": "qvo",
+                          "label": "Napo Lowland Quechua"
+                        },
+                        {
+                          "value": "qvz",
+                          "label": "Northern Pastaza Quichua"
+                        },
+                        {
+                          "value": "qxl",
+                          "label": "Salasaca Highland Quichua"
+                        },
+                        {
+                          "value": "quw",
+                          "label": "Tena Lowland Quichua"
+                        },
+                        {
+                          "value": "kjb",
+                          "label": "Q'anjob'al"
+                        },
+                        {
+                          "value": "kek",
+                          "label": "Kekchí"
+                        },
+                        {
+                          "value": "rah",
+                          "label": "Rabha"
+                        },
+                        {
+                          "value": "rjs",
+                          "label": "Rajbanshi"
+                        },
+                        {
+                          "value": "rai",
+                          "label": "Ramoaaina"
+                        },
+                        {
+                          "value": "lje",
+                          "label": "Rampi"
+                        },
+                        {
+                          "value": "rnl",
+                          "label": "Ranglong"
+                        },
+                        {
+                          "value": "rkt",
+                          "label": "Rangpuri"
+                        },
+                        {
+                          "value": "rap",
+                          "label": "Rapanui"
+                        },
+                        {
+                          "value": "yea",
+                          "label": "Ravula"
+                        },
+                        {
+                          "value": "raw",
+                          "label": "Rawang"
+                        },
+                        {
+                          "value": "rej",
+                          "label": "Rejang"
+                        },
+                        {
+                          "value": "rel",
+                          "label": "Rendille"
+                        },
+                        {
+                          "value": "ril",
+                          "label": "Riang Lang"
+                        },
+                        {
+                          "value": "iri",
+                          "label": "Rigwe"
+                        },
+                        {
+                          "value": "rgu",
+                          "label": "Ringgou"
+                        },
+                        {
+                          "value": "rhg",
+                          "label": "Rohingya"
+                        },
+                        {
+                          "value": "rmc",
+                          "label": "Carpathian Romani-script_latin"
+                        },
+                        {
+                          "value": "rmc",
+                          "label": "Carpathian Romani-script_cyrillic"
+                        },
+                        {
+                          "value": "rmo",
+                          "label": "Sinte Romani"
+                        },
+                        {
+                          "value": "rmy",
+                          "label": "Vlax Romani-script_latin"
+                        },
+                        {
+                          "value": "rmy",
+                          "label": "Vlax Romani-script_cyrillic"
+                        },
+                        {
+                          "value": "ron",
+                          "label": "Romanian"
+                        },
+                        {
+                          "value": "rol",
+                          "label": "Romblomanon"
+                        },
+                        {
+                          "value": "cla",
+                          "label": "Ron"
+                        },
+                        {
+                          "value": "rng",
+                          "label": "Ronga"
+                        },
+                        {
+                          "value": "rug",
+                          "label": "Roviana"
+                        },
+                        {
+                          "value": "run",
+                          "label": "Rundi"
+                        },
+                        {
+                          "value": "rus",
+                          "label": "Russian"
+                        },
+                        {
+                          "value": "lsm",
+                          "label": "Saamia"
+                        },
+                        {
+                          "value": "spy",
+                          "label": "Sabaot"
+                        },
+                        {
+                          "value": "sck",
+                          "label": "Sadri"
+                        },
+                        {
+                          "value": "saj",
+                          "label": "Sahu"
+                        },
+                        {
+                          "value": "sch",
+                          "label": "Sakachep"
+                        },
+                        {
+                          "value": "sml",
+                          "label": "Central Sama"
+                        },
+                        {
+                          "value": "xsb",
+                          "label": "Sambal"
+                        },
+                        {
+                          "value": "sbl",
+                          "label": "Botolan Sambal"
+                        },
+                        {
+                          "value": "saq",
+                          "label": "Samburu"
+                        },
+                        {
+                          "value": "sbd",
+                          "label": "Southern Samo"
+                        },
+                        {
+                          "value": "smo",
+                          "label": "Samoan"
+                        },
+                        {
+                          "value": "rav",
+                          "label": "Sampang"
+                        },
+                        {
+                          "value": "sxn",
+                          "label": "Sangir"
+                        },
+                        {
+                          "value": "sag",
+                          "label": "Sango"
+                        },
+                        {
+                          "value": "sbp",
+                          "label": "Sangu (Tanzania)"
+                        },
+                        {
+                          "value": "xsu",
+                          "label": "Sanumá"
+                        },
+                        {
+                          "value": "srm",
+                          "label": "Saramaccan"
+                        },
+                        {
+                          "value": "sas",
+                          "label": "Sasak"
+                        },
+                        {
+                          "value": "apb",
+                          "label": "Sa'a"
+                        },
+                        {
+                          "value": "sgw",
+                          "label": "Sebat Bet Gurage"
+                        },
+                        {
+                          "value": "tvw",
+                          "label": "Sedoa"
+                        },
+                        {
+                          "value": "lip",
+                          "label": "Sekpele"
+                        },
+                        {
+                          "value": "slu",
+                          "label": "Selaru"
+                        },
+                        {
+                          "value": "snw",
+                          "label": "Selee"
+                        },
+                        {
+                          "value": "sea",
+                          "label": "Semai"
+                        },
+                        {
+                          "value": "sza",
+                          "label": "Semelai"
+                        },
+                        {
+                          "value": "seh",
+                          "label": "Sena"
+                        },
+                        {
+                          "value": "crs",
+                          "label": "Seselwa Creole French"
+                        },
+                        {
+                          "value": "ksb",
+                          "label": "Shambala"
+                        },
+                        {
+                          "value": "shn",
+                          "label": "Shan"
+                        },
+                        {
+                          "value": "sho",
+                          "label": "Shanga"
+                        },
+                        {
+                          "value": "mcd",
+                          "label": "Sharanahua"
+                        },
+                        {
+                          "value": "cbt",
+                          "label": "Chayahuita"
+                        },
+                        {
+                          "value": "xsr",
+                          "label": "Sherpa"
+                        },
+                        {
+                          "value": "shk",
+                          "label": "Shilluk"
+                        },
+                        {
+                          "value": "shp",
+                          "label": "Shipibo-Conibo"
+                        },
+                        {
+                          "value": "sna",
+                          "label": "Shona"
+                        },
+                        {
+                          "value": "cjs",
+                          "label": "Shor"
+                        },
+                        {
+                          "value": "jiv",
+                          "label": "Shuar"
+                        },
+                        {
+                          "value": "snp",
+                          "label": "Siane"
+                        },
+                        {
+                          "value": "sya",
+                          "label": "Siang"
+                        },
+                        {
+                          "value": "sid",
+                          "label": "Sidamo"
+                        },
+                        {
+                          "value": "snn",
+                          "label": "Siona"
+                        },
+                        {
+                          "value": "sri",
+                          "label": "Siriano"
+                        },
+                        {
+                          "value": "srx",
+                          "label": "Sirmauri"
+                        },
+                        {
+                          "value": "sil",
+                          "label": "Tumulung Sisaala"
+                        },
+                        {
+                          "value": "sld",
+                          "label": "Sissala"
+                        },
+                        {
+                          "value": "akp",
+                          "label": "Siwu"
+                        },
+                        {
+                          "value": "xog",
+                          "label": "Soga"
+                        },
+                        {
+                          "value": "som",
+                          "label": "Somali"
+                        },
+                        {
+                          "value": "bmu",
+                          "label": "Somba-Siawari"
+                        },
+                        {
+                          "value": "khq",
+                          "label": "Koyra Chiini Songhay"
+                        },
+                        {
+                          "value": "ses",
+                          "label": "Koyraboro Senni Songhai"
+                        },
+                        {
+                          "value": "mnx",
+                          "label": "Manikion"
+                        },
+                        {
+                          "value": "spa",
+                          "label": "Spanish"
+                        },
+                        {
+                          "value": "srn",
+                          "label": "Sranan Tongo"
+                        },
+                        {
+                          "value": "sxb",
+                          "label": "Suba"
+                        },
+                        {
+                          "value": "suc",
+                          "label": "Western Subanon"
+                        },
+                        {
+                          "value": "tgo",
+                          "label": "Sudest"
+                        },
+                        {
+                          "value": "suk",
+                          "label": "Sukuma"
+                        },
+                        {
+                          "value": "sun",
+                          "label": "Sundanese"
+                        },
+                        {
+                          "value": "suz",
+                          "label": "Sunwar"
+                        },
+                        {
+                          "value": "sgj",
+                          "label": "Surgujia"
+                        },
+                        {
+                          "value": "sus",
+                          "label": "Susu"
+                        },
+                        {
+                          "value": "swh",
+                          "label": "Swahili (individual language)"
+                        },
+                        {
+                          "value": "swe",
+                          "label": "Swedish"
+                        },
+                        {
+                          "value": "syl",
+                          "label": "Sylheti"
+                        },
+                        {
+                          "value": "dyi",
+                          "label": "Djimini Senoufo"
+                        },
+                        {
+                          "value": "myk",
+                          "label": "Mamara Senoufo"
+                        },
+                        {
+                          "value": "spp",
+                          "label": "Supyire Senoufo"
+                        },
+                        {
+                          "value": "tap",
+                          "label": "Taabwa"
+                        },
+                        {
+                          "value": "tby",
+                          "label": "Tabaru"
+                        },
+                        {
+                          "value": "tna",
+                          "label": "Tacana"
+                        },
+                        {
+                          "value": "shi",
+                          "label": "Tachelhit"
+                        },
+                        {
+                          "value": "klw",
+                          "label": "Tado"
+                        },
+                        {
+                          "value": "tgl",
+                          "label": "Tagalog"
+                        },
+                        {
+                          "value": "tbk",
+                          "label": "Calamian Tagbanwa"
+                        },
+                        {
+                          "value": "tgj",
+                          "label": "Tagin"
+                        },
+                        {
+                          "value": "blt",
+                          "label": "Tai Dam"
+                        },
+                        {
+                          "value": "tbg",
+                          "label": "North Tairora"
+                        },
+                        {
+                          "value": "omw",
+                          "label": "South Tairora"
+                        },
+                        {
+                          "value": "tgk",
+                          "label": "Tajik"
+                        },
+                        {
+                          "value": "tdj",
+                          "label": "Tajio"
+                        },
+                        {
+                          "value": "tbc",
+                          "label": "Takia"
+                        },
+                        {
+                          "value": "tlj",
+                          "label": "Talinga-Bwisi"
+                        },
+                        {
+                          "value": "tly",
+                          "label": "Talysh"
+                        },
+                        {
+                          "value": "ttq",
+                          "label": "Tawallammat Tamajaq-script_tifinagh"
+                        },
+                        {
+                          "value": "taj",
+                          "label": "Eastern Tamang"
+                        },
+                        {
+                          "value": "taq",
+                          "label": "Tamasheq"
+                        },
+                        {
+                          "value": "tam",
+                          "label": "Tamil"
+                        },
+                        {
+                          "value": "tpm",
+                          "label": "Tampulma"
+                        },
+                        {
+                          "value": "tgp",
+                          "label": "Tangoa"
+                        },
+                        {
+                          "value": "tnn",
+                          "label": "North Tanna"
+                        },
+                        {
+                          "value": "tac",
+                          "label": "Lowland Tarahumara"
+                        },
+                        {
+                          "value": "rif",
+                          "label": "Tarifit-script_latin"
+                        },
+                        {
+                          "value": "rif",
+                          "label": "Tarifit-script_arabic"
+                        },
+                        {
+                          "value": "tat",
+                          "label": "Tatar"
+                        },
+                        {
+                          "value": "tav",
+                          "label": "Tatuyo"
+                        },
+                        {
+                          "value": "twb",
+                          "label": "Western Tawbuid"
+                        },
+                        {
+                          "value": "tbl",
+                          "label": "Tboli"
+                        },
+                        {
+                          "value": "kps",
+                          "label": "Tehit"
+                        },
+                        {
+                          "value": "twe",
+                          "label": "Tewa (Indonesia)"
+                        },
+                        {
+                          "value": "ttc",
+                          "label": "Tektiteko"
+                        },
+                        {
+                          "value": "tel",
+                          "label": "Telugu"
+                        },
+                        {
+                          "value": "kdh",
+                          "label": "Tem"
+                        },
+                        {
+                          "value": "tes",
+                          "label": "Tengger"
+                        },
+                        {
+                          "value": "tex",
+                          "label": "Tennet"
+                        },
+                        {
+                          "value": "tee",
+                          "label": "Huehuetla Tepehua"
+                        },
+                        {
+                          "value": "tpp",
+                          "label": "Pisaflores Tepehua"
+                        },
+                        {
+                          "value": "tpt",
+                          "label": "Tlachichilco Tepehua"
+                        },
+                        {
+                          "value": "stp",
+                          "label": "Southeastern Tepehuan"
+                        },
+                        {
+                          "value": "tfr",
+                          "label": "Teribe"
+                        },
+                        {
+                          "value": "twu",
+                          "label": "Termanu"
+                        },
+                        {
+                          "value": "ter",
+                          "label": "Tereno"
+                        },
+                        {
+                          "value": "tew",
+                          "label": "Tewa (USA)"
+                        },
+                        {
+                          "value": "tha",
+                          "label": "Thai"
+                        },
+                        {
+                          "value": "nod",
+                          "label": "Northern Thai"
+                        },
+                        {
+                          "value": "thl",
+                          "label": "Dangaura Tharu"
+                        },
+                        {
+                          "value": "tem",
+                          "label": "Timne"
+                        },
+                        {
+                          "value": "adx",
+                          "label": "Amdo Tibetan"
+                        },
+                        {
+                          "value": "bod",
+                          "label": "Tibetan"
+                        },
+                        {
+                          "value": "khg",
+                          "label": "Khams Tibetan"
+                        },
+                        {
+                          "value": "tca",
+                          "label": "Ticuna"
+                        },
+                        {
+                          "value": "tir",
+                          "label": "Tigrinya"
+                        },
+                        {
+                          "value": "txq",
+                          "label": "Tii"
+                        },
+                        {
+                          "value": "tik",
+                          "label": "Tikar"
+                        },
+                        {
+                          "value": "dgr",
+                          "label": "Dogrib"
+                        },
+                        {
+                          "value": "tob",
+                          "label": "Toba"
+                        },
+                        {
+                          "value": "tmf",
+                          "label": "Toba-Maskoy"
+                        },
+                        {
+                          "value": "tng",
+                          "label": "Tobanga"
+                        },
+                        {
+                          "value": "tlb",
+                          "label": "Tobelo"
+                        },
+                        {
+                          "value": "ood",
+                          "label": "Tohono O'odham"
+                        },
+                        {
+                          "value": "tpi",
+                          "label": "Tok Pisin"
+                        },
+                        {
+                          "value": "jic",
+                          "label": "Tol"
+                        },
+                        {
+                          "value": "lbw",
+                          "label": "Tolaki"
+                        },
+                        {
+                          "value": "txa",
+                          "label": "Tombonuo"
+                        },
+                        {
+                          "value": "tom",
+                          "label": "Tombulu"
+                        },
+                        {
+                          "value": "toh",
+                          "label": "Gitonga"
+                        },
+                        {
+                          "value": "tnt",
+                          "label": "Tontemboan"
+                        },
+                        {
+                          "value": "sda",
+                          "label": "Toraja-Sa'dan"
+                        },
+                        {
+                          "value": "tcs",
+                          "label": "Torres Strait Creole"
+                        },
+                        {
+                          "value": "toc",
+                          "label": "Coyutla Totonac"
+                        },
+                        {
+                          "value": "tos",
+                          "label": "Highland Totonac"
+                        },
+                        {
+                          "value": "neb",
+                          "label": "Toura (Côte d'Ivoire)"
+                        },
+                        {
+                          "value": "trn",
+                          "label": "Trinitario"
+                        },
+                        {
+                          "value": "trs",
+                          "label": "Chicahuaxtla Triqui"
+                        },
+                        {
+                          "value": "trc",
+                          "label": "Copala Triqui"
+                        },
+                        {
+                          "value": "tri",
+                          "label": "Trió"
+                        },
+                        {
+                          "value": "cof",
+                          "label": "Colorado"
+                        },
+                        {
+                          "value": "tkr",
+                          "label": "Tsakhur"
+                        },
+                        {
+                          "value": "kdl",
+                          "label": "Tsikimba"
+                        },
+                        {
+                          "value": "cas",
+                          "label": "Tsimané"
+                        },
+                        {
+                          "value": "tso",
+                          "label": "Tsonga"
+                        },
+                        {
+                          "value": "tuo",
+                          "label": "Tucano"
+                        },
+                        {
+                          "value": "iou",
+                          "label": "Tuma-Irumu"
+                        },
+                        {
+                          "value": "tmc",
+                          "label": "Tumak"
+                        },
+                        {
+                          "value": "tuf",
+                          "label": "Central Tunebo"
+                        },
+                        {
+                          "value": "tur",
+                          "label": "Turkish"
+                        },
+                        {
+                          "value": "tuk",
+                          "label": "Turkmen-script_latin"
+                        },
+                        {
+                          "value": "tuk",
+                          "label": "Turkmen-script_arabic"
+                        },
+                        {
+                          "value": "bov",
+                          "label": "Tuwuli"
+                        },
+                        {
+                          "value": "tue",
+                          "label": "Tuyuca"
+                        },
+                        {
+                          "value": "kcg",
+                          "label": "Tyap"
+                        },
+                        {
+                          "value": "tzh",
+                          "label": "Tzeltal-dialect_bachajón"
+                        },
+                        {
+                          "value": "tzh",
+                          "label": "Tzeltal-dialect_tenejapa"
+                        },
+                        {
+                          "value": "tzo",
+                          "label": "Tzotzil-dialect_chenalhó"
+                        },
+                        {
+                          "value": "tzo",
+                          "label": "Tzotzil-dialect_chamula"
+                        },
+                        {
+                          "value": "tzj",
+                          "label": "Tz'utujil-dialect_western"
+                        },
+                        {
+                          "value": "tzj",
+                          "label": "Tz'utujil-dialect_eastern"
+                        },
+                        {
+                          "value": "aoz",
+                          "label": "Uab Meto"
+                        },
+                        {
+                          "value": "udm",
+                          "label": "Udmurt"
+                        },
+                        {
+                          "value": "udu",
+                          "label": "Uduk"
+                        },
+                        {
+                          "value": "ukr",
+                          "label": "Ukrainian"
+                        },
+                        {
+                          "value": "ppk",
+                          "label": "Uma"
+                        },
+                        {
+                          "value": "ubu",
+                          "label": "Umbu-Ungu"
+                        },
+                        {
+                          "value": "urk",
+                          "label": "Urak Lawoi'"
+                        },
+                        {
+                          "value": "ura",
+                          "label": "Urarina"
+                        },
+                        {
+                          "value": "urt",
+                          "label": "Urat"
+                        },
+                        {
+                          "value": "urd",
+                          "label": "Urdu-script_devanagari"
+                        },
+                        {
+                          "value": "urd",
+                          "label": "Urdu-script_arabic"
+                        },
+                        {
+                          "value": "urd",
+                          "label": "Urdu-script_latin"
+                        },
+                        {
+                          "value": "upv",
+                          "label": "Uripiv-Wala-Rano-Atchin"
+                        },
+                        {
+                          "value": "usp",
+                          "label": "Uspanteco"
+                        },
+                        {
+                          "value": "uig",
+                          "label": "Uighur-script_arabic"
+                        },
+                        {
+                          "value": "uig",
+                          "label": "Uighur-script_cyrillic"
+                        },
+                        {
+                          "value": "uzb",
+                          "label": "Uzbek-script_cyrillic"
+                        },
+                        {
+                          "value": "vag",
+                          "label": "Vagla"
+                        },
+                        {
+                          "value": "bav",
+                          "label": "Vengo"
+                        },
+                        {
+                          "value": "vid",
+                          "label": "Vidunda"
+                        },
+                        {
+                          "value": "vie",
+                          "label": "Vietnamese"
+                        },
+                        {
+                          "value": "vif",
+                          "label": "Vili"
+                        },
+                        {
+                          "value": "vun",
+                          "label": "Vunjo"
+                        },
+                        {
+                          "value": "vut",
+                          "label": "Vute"
+                        },
+                        {
+                          "value": "prk",
+                          "label": "Parauk"
+                        },
+                        {
+                          "value": "wwa",
+                          "label": "Waama"
+                        },
+                        {
+                          "value": "rro",
+                          "label": "Waima"
+                        },
+                        {
+                          "value": "bao",
+                          "label": "Waimaha"
+                        },
+                        {
+                          "value": "waw",
+                          "label": "Waiwai"
+                        },
+                        {
+                          "value": "lgl",
+                          "label": "Wala"
+                        },
+                        {
+                          "value": "wlx",
+                          "label": "Wali (Ghana)"
+                        },
+                        {
+                          "value": "cou",
+                          "label": "Wamey"
+                        },
+                        {
+                          "value": "hub",
+                          "label": "Huambisa"
+                        },
+                        {
+                          "value": "gvc",
+                          "label": "Guanano"
+                        },
+                        {
+                          "value": "mfi",
+                          "label": "Wandala"
+                        },
+                        {
+                          "value": "wap",
+                          "label": "Wapishana"
+                        },
+                        {
+                          "value": "wba",
+                          "label": "Warao"
+                        },
+                        {
+                          "value": "war",
+                          "label": "Waray (Philippines)"
+                        },
+                        {
+                          "value": "way",
+                          "label": "Wayana"
+                        },
+                        {
+                          "value": "guc",
+                          "label": "Wayuu"
+                        },
+                        {
+                          "value": "cym",
+                          "label": "Welsh"
+                        },
+                        {
+                          "value": "kvw",
+                          "label": "Wersing"
+                        },
+                        {
+                          "value": "tnp",
+                          "label": "Whitesands"
+                        },
+                        {
+                          "value": "hto",
+                          "label": "Minica Huitoto"
+                        },
+                        {
+                          "value": "huu",
+                          "label": "Murui Huitoto"
+                        },
+                        {
+                          "value": "wal",
+                          "label": "Wolaytta-script_latin"
+                        },
+                        {
+                          "value": "wal",
+                          "label": "Wolaytta-script_ethiopic"
+                        },
+                        {
+                          "value": "wlo",
+                          "label": "Wolio"
+                        },
+                        {
+                          "value": "noa",
+                          "label": "Woun Meu"
+                        },
+                        {
+                          "value": "wob",
+                          "label": "Wè Northern"
+                        },
+                        {
+                          "value": "kao",
+                          "label": "Xaasongaxango"
+                        },
+                        {
+                          "value": "xer",
+                          "label": "Xerénte"
+                        },
+                        {
+                          "value": "yad",
+                          "label": "Yagua"
+                        },
+                        {
+                          "value": "yka",
+                          "label": "Yakan"
+                        },
+                        {
+                          "value": "sah",
+                          "label": "Yakut"
+                        },
+                        {
+                          "value": "yba",
+                          "label": "Yala"
+                        },
+                        {
+                          "value": "yli",
+                          "label": "Angguruk Yali"
+                        },
+                        {
+                          "value": "nlk",
+                          "label": "Ninia Yali"
+                        },
+                        {
+                          "value": "yal",
+                          "label": "Yalunka"
+                        },
+                        {
+                          "value": "yam",
+                          "label": "Yamba"
+                        },
+                        {
+                          "value": "yat",
+                          "label": "Yambeta"
+                        },
+                        {
+                          "value": "jmd",
+                          "label": "Yamdena"
+                        },
+                        {
+                          "value": "tao",
+                          "label": "Yami"
+                        },
+                        {
+                          "value": "yaa",
+                          "label": "Yaminahua"
+                        },
+                        {
+                          "value": "ame",
+                          "label": "Yanesha'"
+                        },
+                        {
+                          "value": "guu",
+                          "label": "Yanomamö"
+                        },
+                        {
+                          "value": "yao",
+                          "label": "Yao"
+                        },
+                        {
+                          "value": "yre",
+                          "label": "Yaouré"
+                        },
+                        {
+                          "value": "yva",
+                          "label": "Yawa"
+                        },
+                        {
+                          "value": "ybb",
+                          "label": "Yemba"
+                        },
+                        {
+                          "value": "pib",
+                          "label": "Yine"
+                        },
+                        {
+                          "value": "byr",
+                          "label": "Baruya"
+                        },
+                        {
+                          "value": "pil",
+                          "label": "Yom"
+                        },
+                        {
+                          "value": "yor",
+                          "label": "Yoruba"
+                        },
+                        {
+                          "value": "ycn",
+                          "label": "Yucuna"
+                        },
+                        {
+                          "value": "ess",
+                          "label": "Central Siberian Yupik"
+                        },
+                        {
+                          "value": "yuz",
+                          "label": "Yuracare"
+                        },
+                        {
+                          "value": "atb",
+                          "label": "Zaiwa"
+                        },
+                        {
+                          "value": "zne",
+                          "label": "Zande (individual language)"
+                        },
+                        {
+                          "value": "zaq",
+                          "label": "Aloápam Zapotec"
+                        },
+                        {
+                          "value": "zpo",
+                          "label": "Amatlán Zapotec"
+                        },
+                        {
+                          "value": "zad",
+                          "label": "Cajonos Zapotec"
+                        },
+                        {
+                          "value": "zpc",
+                          "label": "Choapan Zapotec"
+                        },
+                        {
+                          "value": "zca",
+                          "label": "Coatecas Altas Zapotec"
+                        },
+                        {
+                          "value": "zpg",
+                          "label": "Guevea De Humboldt Zapotec"
+                        },
+                        {
+                          "value": "zai",
+                          "label": "Isthmus Zapotec"
+                        },
+                        {
+                          "value": "zpl",
+                          "label": "Lachixío Zapotec"
+                        },
+                        {
+                          "value": "zam",
+                          "label": "Miahuatlán Zapotec"
+                        },
+                        {
+                          "value": "zaw",
+                          "label": "Mitla Zapotec"
+                        },
+                        {
+                          "value": "zpm",
+                          "label": "Mixtepec Zapotec"
+                        },
+                        {
+                          "value": "zac",
+                          "label": "Ocotlán Zapotec"
+                        },
+                        {
+                          "value": "zao",
+                          "label": "Ozolotepec Zapotec"
+                        },
+                        {
+                          "value": "ztq",
+                          "label": "Quioquitani-Quierí Zapotec"
+                        },
+                        {
+                          "value": "zar",
+                          "label": "Rincón Zapotec"
+                        },
+                        {
+                          "value": "zpt",
+                          "label": "San Vicente Coatlán Zapotec"
+                        },
+                        {
+                          "value": "zpi",
+                          "label": "Santa María Quiegolani Zapotec"
+                        },
+                        {
+                          "value": "zas",
+                          "label": "Santo Domingo Albarradas Zapotec"
+                        },
+                        {
+                          "value": "zaa",
+                          "label": "Sierra de Juárez Zapotec"
+                        },
+                        {
+                          "value": "zpz",
+                          "label": "Texmelucan Zapotec"
+                        },
+                        {
+                          "value": "zab",
+                          "label": "Western Tlacolula Valley Zapotec"
+                        },
+                        {
+                          "value": "zpu",
+                          "label": "Yalálag Zapotec"
+                        },
+                        {
+                          "value": "zae",
+                          "label": "Yareni Zapotec"
+                        },
+                        {
+                          "value": "zty",
+                          "label": "Yatee Zapotec"
+                        },
+                        {
+                          "value": "zav",
+                          "label": "Yatzachi Zapotec"
+                        },
+                        {
+                          "value": "zza",
+                          "label": "Zaza"
+                        },
+                        {
+                          "value": "zyb",
+                          "label": "Yongbei Zhuang"
+                        },
+                        {
+                          "value": "ziw",
+                          "label": "Zigula"
+                        },
+                        {
+                          "value": "zos",
+                          "label": "Francisco León Zoque"
+                        },
+                        {
+                          "value": "gnd",
+                          "label": "Zulgo-Gemzek"
+                        },
+                        {
+                          "value": "ewe",
+                          "label": "Ewe"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "div",
+                    "props": {
+                      "className": "cell grid grid-cols-3 gap-2"
+                    },
+                    "children": [
+                      {
+                        "type": "Slider",
+                        "props": {
+                          "bind": "speaking_rate",
+                          "label": "Speaking Rate",
+                          "info": "Larger values give faster synthesised speech.",
+                          "min": 0.1,
+                          "max": 10,
+                          "step": 0.1,
+                          "decimals": 1,
+                          "orientation": "vertical"
+                        }
+                      },
+                      {
+                        "type": "Slider",
+                        "props": {
+                          "bind": "noise_scale",
+                          "label": "Noise Scale",
+                          "info": "How random the speech prediction is. Larger values create more variation in the predicted speech.",
+                          "min": -2.5,
+                          "max": 2.5,
+                          "step": 0.05,
+                          "decimals": 2,
+                          "orientation": "vertical"
+                        }
+                      },
+                      {
+                        "type": "Slider",
+                        "props": {
+                          "bind": "noise_scale_duration",
+                          "label": "Noise Scale Duration",
+                          "info": "How random the duration prediction is. Larger values create more variation in the predicted durations.",
+                          "min": -1,
+                          "max": 2,
+                          "step": 0.05,
+                          "decimals": 2,
+                          "orientation": "vertical"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "SeedInput",
+                    "props": {
+                      "bind": "seed",
+                      "randomBind": "use_random_seed"
+                    }
+                  },
+                  {
+                    "type": "div",
+                    "props": {
+                      "className": "flex gap-2"
+                    },
+                    "children": [
+                      {
+                        "type": "Button",
+                        "props": {
+                          "variant": "secondary",
+                          "onClick": {
+                            "call": "host:state.reset"
+                          }
+                        },
+                        "children": [
+                          "Reset Parameters"
+                        ]
+                      },
+                      {
+                        "type": "Button",
+                        "props": {
+                          "variant": "destructive",
+                          "onClick": {
+                            "call": "ext:unload_model",
+                            "args": {}
+                          }
+                        },
+                        "children": [
+                          "Unload Model"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "div",
+            "props": {
+              "className": "flex flex-row gap-2"
+            },
+            "children": [
+              {
+                "type": "AudioOutput",
+                "props": {
+                  "label": "MMS Output"
+                }
+              },
+              {
+                "type": "HyperParameters"
+              }
+            ]
+          },
+          {
+            "type": "History",
+            "props": {
+              "filter": [
+                "sendToMMS"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
